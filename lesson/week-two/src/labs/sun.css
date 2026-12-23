@@ -1,0 +1,210 @@
+#app .agenda button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(61px, 1fr);
+  grid-template-rows: auto auto;
+  padding: 6px;
+  gap: 1px 8px;
+  align-items: center;
+}
+#app .agenda canvas {
+  grid-row: 1/3;
+  width: 100%;
+  aspect-ratio: 44/34;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px #0f303614;
+}
+#app .agenda button b {
+  align-self: end;
+  font-size: clamp(18px, 1.48vw, 23px);
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+#app .agenda button span {
+  align-self: start;
+  line-height: 1.5;
+  font-size: 12px;
+}
+#app #teamPanel {
+  border-top: 1px solid #183f4e15;
+  padding-top: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#app .teamKey,
+.sunKey {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--sub);
+}
+#app .teamKey {
+  margin-top: 7px;
+}
+.teamKey span:before {
+  display: inline-block;
+  content: '';
+  margin-right: 5px;
+  vertical-align: 1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #008571;
+}
+.teamKey span + span:before {
+  background: #ed6c21;
+}
+#app .sunDay .sectionC {
+  display: flex;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+#app .sunDay .sectionC button {
+  flex: 1 1 auto;
+  gap: 4px;
+  padding-inline: 5px;
+  font-size: 14px;
+}
+#app .sunDay .sectionC [data-act='year'] {
+  background: #e3f3ec;
+  color: #00574b;
+}
+#app .sunDay #pointState {
+  font-size: clamp(18px, 1.5vw, 23px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+.annualSheet {
+  width: min(680px, calc(100% - 20px));
+}
+.yearShade {
+  display: grid;
+  gap: 14px;
+  font-size: 15px;
+}
+.yearShade h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.35;
+  font-size: 17px;
+}
+.yearShade h3 b {
+  color: #006e60;
+  font-variant-numeric: tabular-nums;
+}
+.yearShade p {
+  margin: 4px 0;
+  line-height: 1.55;
+  font-size: 13px;
+}
+.yearShade .yearResult {
+  font-weight: 620;
+  font-size: 15px;
+  color: #045449;
+}
+.yearShade canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  border-radius: 9px;
+  margin-top: 6px;
+}
+.yearShade .between {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#yearDate {
+  font-size: 16px;
+  width: 164px;
+}
+.sunKey {
+  gap: 4px;
+}
+.sunKey i {
+  border-radius: 4px;
+  display: block;
+  height: 14px;
+  flex: 1 1 auto;
+}
+.sunKey span {
+  padding-inline: 4px;
+}
+@media (max-width: 700px) {
+  .yearShade {
+    gap: 9px;
+  }
+  .yearShade .yearResult,
+  .yearShade .between {
+    font-size: 14px;
+  }
+  .yearShade h3 {
+    font-size: 16px;
+  }
+  .annualSheet footer button {
+    padding-inline: 7px;
+    font-size: 13px;
+    gap: 5px;
+  }
+}
+@media (max-width: 380px),
+  (min-width: 581px) and (max-width: 759px),
+  (min-width: 891px) and (max-width: 1150px) {
+  #app .agenda button {
+    gap: 2px 5px;
+    grid-template-columns: minmax(0, 1fr) 56px;
+  }
+  #app .agenda button b {
+    font-size: 17px;
+  }
+  #app .sunDay .sectionC button {
+    font-size: 13px;
+  }
+  #app .sunDay .sectionC button .ic {
+    width: 15px;
+    height: 15px;
+  }
+  #app #pointState {
+    font-size: 16px;
+  }
+  #app .teamKey {
+    font-size: 12px;
+    gap: 6px;
+  }
+  #app .agenda button span {
+    font-size: 11px;
+  }
+}
+
+@media (min-width: 940px) {
+  .annualSheet:has(#heat1) {
+    width: min(1160px, calc(100% - 48px));
+  }
+  .yearShade:has(#heat1) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 25px;
+  }
+  .yearShade:has(#heat1) > p,
+  .yearShade:has(#heat1) > .between,
+  .yearShade:has(#heat1) > .sunKey {
+    grid-column: 1/-1;
+  }
+  .yearShade:has(#heat1) > .sunKey {
+    width: min(420px, 100%);
+    margin: auto;
+  }
+}
+.yearShade canvas {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.yearShade canvas:focus-visible {
+  outline: 3px solid #007666;
+  outline-offset: 3px;
+}
