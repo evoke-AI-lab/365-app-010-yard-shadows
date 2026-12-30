@@ -3,12 +3,8 @@
 export type Locale = 'zh-HK' | 'en'
 
 const zhHK = {
+  loading: '正在準備課堂材料…', loadFailed: '未能載入課堂材料，請檢查連線。', retry: '重新載入', needsJs: '請啟用 JavaScript 再試。',
   back: '返回 {brand}',
-  loading: '正在準備課堂材料…',
-  needsJs: '請啟用 JavaScript，再重新載入。',
-  loadFailed: '課堂材料未能載入。請檢查連線或重新由入口網站開啟。',
-  retry: '重新載入',
-  starter: '這是開發範本。請先完成實際活動及測試，再加入課堂目錄。',
   credit: 'AI 額度 剩 {percent}%',
   source: '在 GitHub 查看原始碼',
   newTab: '（在新分頁開啟）',
@@ -16,15 +12,19 @@ const zhHK = {
   send: '傳送',
   stop: '停止',
   answer: '回應',
-  creditExhausted: '免費額度已用完',
+  aiCheck: 'AI 可能會出錯，使用前請先核對。',
+  noCredit: '你現在沒有可用的 AI 額度',
+  creditPage: '查看你的額度和原因',
   copyApp: '你可以在 GitHub 複製這個 App，用自己的 AI 服務（網址、金鑰和模型）執行。',
   aiPaused: 'AI 暫時停用',
-  aiPausedWhy: '本網站這個月的免費 AI 預算已經用完，下個月會恢復。',
+  aiPausedWhy: '本網站這個月的 AI 預算已經用完，下個月會恢復。',
+  aiOff: '這裏尚未開通 AI。',
+  answerUnusable: 'AI 的回應不完整或不合用，請再試一次。',
   rateLimited: '太頻密，請稍後再試',
   usageUnavailable: '用量服務暫時未能使用，請稍後再試。',
   accountInactive: '這個帳戶已停用。',
   reload: '登入已過期，請重新載入頁面。',
-  invalidPrompt: '請輸入 1 至 4000 字。',
+  checkInput: '請檢查你輸入的內容：可能沒有填寫，或者太長。',
   error: '出現問題，請再試一次。',
   openFrom: '請由 {brand} 進入',
   openLink: '前往 {brand} 打開這個 App',
@@ -34,12 +34,8 @@ const zhHK = {
 export type Key = keyof typeof zhHK
 
 const en: Record<Key, string> = {
+  loading: 'Preparing the activity…', loadFailed: 'Check the connection and try again.', retry: 'Reload', needsJs: 'Enable JavaScript and try again.',
   back: 'Back to {brand}',
-  loading: 'Preparing the activity…',
-  needsJs: 'Enable JavaScript and reload the page.',
-  loadFailed: 'Could not load the activity. Check the connection or reopen it from the portal.',
-  retry: 'Reload',
-  starter: 'Development starter. Complete and test the activity before adding it to a class catalogue.',
   credit: 'AI credit {percent}% left',
   source: 'View the source on GitHub',
   newTab: ' (opens in a new tab)',
@@ -47,15 +43,19 @@ const en: Record<Key, string> = {
   send: 'Send',
   stop: 'Stop',
   answer: 'Answer',
-  creditExhausted: 'Your free AI credit is used up',
+  aiCheck: 'AI can be wrong. Check the answer before you use it.',
+  noCredit: 'You have no AI credit to use at the moment',
+  creditPage: 'See your credit, and why',
   copyApp: 'You can copy this app from GitHub and run it with your own AI service (its address, key and model).',
   aiPaused: 'AI is paused for now',
-  aiPausedWhy: 'This site\'s free AI budget for this month is used up; it comes back next month.',
+  aiPausedWhy: 'This site\'s AI budget for this month is used up; it comes back next month.',
+  aiOff: 'AI is not switched on here yet.',
+  answerUnusable: 'The AI\'s answer was incomplete or could not be used. Please try again.',
   rateLimited: 'Too many requests. Please try again shortly.',
   usageUnavailable: 'The usage service is not available at the moment. Please try again shortly.',
   accountInactive: 'This account is not active.',
   reload: 'Your session has expired. Please reload the page.',
-  invalidPrompt: 'Please type between 1 and 4000 characters.',
+  checkInput: 'Please check what you entered: something is missing or too long.',
   error: 'Something went wrong. Please try again.',
   openFrom: 'Please open this app from {brand}',
   openLink: 'Open this app from {brand}',
@@ -81,6 +81,74 @@ export function t(locale: Locale, key: Key, values: Record<string, string> = {})
 // The two languages of the shared desk and the authored task prompts.
 export const dd365Texts = {
   'zh-HK': {
+    leadIn: '課堂安排',
+    clarify: '學生卡住時',
+    exitCheck: '離堂前',
+    planExtra: '按時長帶領、追問及評估',
+    overlayTrial: '開啟疊圖實驗',
+    notebookName: '我的練習',
+    bookName: '插圖冊',
+    practiceHint: '插圖冊與練習答案分開儲存。核對和解析不會傳給老師。',
+    numberScope: '派題會帶入這組數值。筆畫、練習和答案不會傳送。',
+    customActivity: '按題目所示的數值推算，只改一項數值再比較。',
+    storyName: '紙偶故事',
+    filmName: '剪接室電影',
+    storySeparate: '故事和電影分開儲存。請返回相應的片場開啟作品。',
+    alsoOpen: '還有另一份作品未儲存',
+    evidenceFull: '證據欄空間不足。請先縮短原有文字。',
+    useReading: '帶入這次觀察',
+    quick: '回答',
+    lab: '探究',
+    labTitle: '我的探究',
+    lessonPlan: '教師教案',
+    planPrint: '預覽及下載教案',
+    coaching: '帶領方法',
+    tryLocal: '另開學生頁試做',
+    openPrompt: '回到題目',
+    drafts: '尚未儲存的回答',
+    myTask: '老師的題目',
+    otherStep: '切換題目',
+    optional: '選填',
+    moreEvidence: '補充做法和證據',
+    returnFile: '請經老師指定的渠道交回這份 PDF。',
+    checkProject: '請到「下載項目」查看最新的作品檔。若已取消，請重新儲存。',
+    checkResponse: '請先在「下載項目」找到這份功課 PDF。取消了下載？請再試一次。',
+    confirmed: '已找到作品檔',
+    confirmPdf: '已找到這份 PDF',
+    stillWorking: '尚未儲存',
+    checked: '已確認保留這個版本。',
+    returnNotice: '請將這份 PDF 交給老師。',
+    noAuto: '離開前請儲存進度。下次按「開啟舊作」選取作品檔。',
+    privateReturn: '只會下載這一題的回答。其他題目的草稿保留在本頁。',
+    startHere: '開始試驗',
+    labWrite: '記下發現',
+    typeGame: '遊戲',
+    typeStudio: '創作實驗',
+    typeTool: '學習工具',
+    typeLab: '探究實驗室',
+    caseLabel: '題號',
+    answersOnly: '作品和功課分開儲存。',
+    checkEdit: '這份回答有新改動，請重新下載。',
+    again: '稍後確認',
+    reviewOnly: '這份功課只供閱讀比較。',
+    privateSave: '作品檔留給自己，下次可在這裏繼續。',
+    pendingHint: '尚有未儲存的內容。離開前請保留最新版本。',
+    typedTask: '以下是舊作的題目，活動畫面維持不變。',
+    outOfStep: '另一個題目',
+    legacyPrompt: '舊作沒有題目。開啟後請核對目前題目。',
+    assignmentNote: '學生頁會固定顯示這一步。投影轉頁不會替學生更改功課。',
+    previewTitle: '列印預覽',
+    printBack: '返回',
+    saveHTML: '下載 HTML',
+    noPrint: '未能開啟列印視窗。請直接下載 PDF。',
+    printHint: '可直接下載圖像版 PDF。如需選取文字，請下載 HTML 或使用系統列印。',
+    systemPrint: '系統列印',
+    savePDF: '下載 PDF',
+    pdfError: '未能建立 PDF。請下載 HTML，以瀏覽器開啟後列印。',
+    moveHere: '轉至本頁',
+    moveHint: '將投影移至本頁，保留步驟、計時及筆畫。',
+    circleTopic: '預設課題 · 圓與直線（弦長）',
+    presetScope: '按目前題號的原始設定派題。自訂數值、筆畫和學生答案會留在本頁。',
     graphics: '繪圖方式',
     flat: '另開輕量版',
     depth: '另開立體版',
@@ -104,7 +172,7 @@ export const dd365Texts = {
     disabled: '目前沒有可以復原的步驟。',
     original: '原有工具',
     files: '檔案',
-    desk: '教學',
+    desk: '教師備課',
     close: '關閉',
     return: '返回活動',
     done: '完成',
@@ -113,9 +181,9 @@ export const dd365Texts = {
     frameOnly: '課堂工具已切換為繁體中文，原有教材保留原文。',
     fullLang: '已切換至繁體中文。',
     room: '教師桌',
-    plan: '備課',
+    plan: '教案',
     send: '派題',
-    review: '看回應',
+    review: '看功課',
     team1: '個人',
     team2: '二人一組',
     team3: '小組',
@@ -149,7 +217,7 @@ export const dd365Texts = {
     question: '本節問題',
     penHint: '在題目上畫線，或點選起點和終點。切換步驟後可返回查看。',
     presentHint: '投影只顯示預設題目和課堂筆畫。請在返回教學頁前停止分享螢幕。',
-    blocked: '視窗未能開啟。請選「在本頁投影」。',
+    blocked: '視窗未能開啟。請選「投影題目」在本頁投影。',
     onPage: '結束後返回本頁活動。',
     showWork: '示範目前作品',
     showWorkHint: '這會顯示作品現有內容。請先檢查姓名、相片和答案。',
@@ -157,63 +225,67 @@ export const dd365Texts = {
     more: '教學提示與資料',
     expected: '學習成果',
     check: '課前留意',
-    choose: '選擇開場步驟',
-    handout: '下載任務紙',
-    print: '列印或另存 PDF',
+    choose: '指定學生步驟',
+    handout: '另存網頁版任務紙',
+    print: '預覽任務紙與 PDF',
     assignBody: '學生開啟後會看見所選步驟，然後進入相同的活動示例。',
     link: '複製題目連結',
     qr: '學生題目二維碼',
-    noLink: '這個版本只在本機使用。請投影題目或下載任務紙交給學生。',
-    noState: '連結只包含預設步驟，不會傳送目前作品、姓名或答案。學生仍須有權使用學校入口。',
+    noLink: '本機版可另開學生頁試做，或下載任務紙。其他裝置請使用學校入口。',
+    noState: '只分享活動、題號和步驟。學生不會看到這裏的作品或回答。',
     copied: '已複製題目連結。',
     selectLink: '請複製已選取的網址。',
     openTask: '開始活動',
     safety: '不含作答資料',
-    taskHint: '活動後，在「檔案」開啟「學習卡」，寫下自己的發現。',
-    filesTitle: '作品與學習卡',
-    work: '目前作品',
-    continue: '繼續編輯',
-    save: '下載工作檔',
-    open: '開啟工作檔',
-    solo: '課堂紀錄',
-    card: '學習卡',
-    cardHint: '寫下觀察，下載後交給老師。',
-    fileHint: '工作檔和學習卡用途不同。離開前請另存所需檔案。',
-    noFile: '目前畫面可另存學習卡。',
-    tip: '只保留在這個分頁，不會自動交給老師。',
-    safe: '毋須填寫姓名。請避免寫入個人資料。',
-    a0: '我的想法',
-    a1: '我做了甚麼',
-    a2: '我的證據',
-    ph0: '我原先認為……',
-    ph1: '我改動了……',
-    ph2: '我觀察到……因此……',
-    openCard: '開啟學習卡',
-    downloadCard: '下載學習卡',
-    printCard: '列印學習卡',
-    workCard: '交給老師的檔案為 .dd365card。原有作品請另存工作檔。',
-    nothing: '請先寫下一項觀察。',
-    wrong: '這份學習卡不適用。請核對作品編號、活動和檔案內容。',
-    replace: '用檔案取代現有學習卡？',
-    replaceHint: '目前這張學習卡的內容將會被取代，課堂作品維持不變。',
+    taskHint: '先完成活動，再按「回答」寫下發現。下載功課 PDF 後，按老師指定的方法交回。',
+    filesTitle: '我的作品與功課',
+    work: '匯出作品',
+    continue: '留給自己，下次繼續',
+    save: '儲存進度',
+    open: '開啟舊作',
+    solo: '交給老師',
+    card: '回答與交功課',
+    cardHint: '看題目，寫下發現，下載功課 PDF。',
+    fileHint: '作品檔可在這裏重新編輯，可能包含私人資料。功課 PDF 只收錄題目和回答。',
+    noFile: '這個活動可下載書面回答。',
+    tip: '本頁不會自動儲存或交功課。',
+    safe: '請勿填寫姓名或個人資料。',
+    a0: '我的回答',
+    a1: '我怎樣試',
+    a2: '我看到的證據',
+    ph0: '我認為……因為……',
+    ph1: '我試過……',
+    ph2: '我看到……',
+    openCard: '開啟之前的回答',
+    downloadCard: '下載功課 PDF',
+    printCard: '預覽',
+    workCard: '請自行將原來的 PDF 交給老師。它不包含相片、錄音或可編輯的作品。',
+    numberedCard: 'Safari 加上編號的副本（如 .dd365card-2）可直接開啟，毋須改名。',
+    nothing: '請先寫下你的回答。',
+    wrong: '請選取本活動下載的功課 PDF 或舊版回答檔。',
+    replace: '取代這一題的回答？',
+    replaceHint: '未儲存的文字將被取代。其他題目和作品不會改變。',
     confirm: '確認取代',
     ready: '已建立下載，請檢查下載資料夾。',
-    opened: '已開啟本作品的學習卡。',
-    reviewTitle: '比較同一題的回應',
-    collect: '開啟學生學習卡',
-    moreCards: '加入學習卡',
-    how: '請學生從「檔案」下載學習卡，經學校原有渠道交回。可一次選取多份檔案，在本機並排閱讀。',
-    accepts: '只讀取本活動的 .dd365card，每次課堂最多 50 份。關閉分頁後清除。',
+    opened: '已開啟回答。',
+    reviewStudents: '比較學生的回答',
+    unrecordedPrompt: '這份舊作沒有記錄題目。',
+    restoreStepHint: '將開啟以下題目和回答。活動畫面維持不變。',
+    reviewTitle: '比較學生的回答',
+    collect: '開啟學生功課',
+    moreCards: '再加入',
+    how: '學生按「回答」下載功課 PDF，經學校原有渠道交回。可直接閱讀 PDF，或一次選取多份在這裏比較。',
+    accepts: '可讀取本活動的原始功課 PDF 和舊版回答檔，最多 50 份。列印或轉存後的 PDF 只能閱讀。關閉分頁後清除。',
     loaded: '已讀取',
     omit: '未能加入',
-    badGroup: '只接受本活動的有效學習卡。請核對檔案、大小和數量。',
+    badGroup: '請核對活動和檔案。每次最多 50 份，請使用原始功課 PDF。',
     clearGroup: '清除這批回應',
     areYouSure: '從本頁清除全部回應？',
     stillThere: '原來下載的檔案不會刪除。',
     clear: '清除',
     blank: '未填寫',
     side: '選兩份並排閱讀',
-    response: '學習卡',
+    response: '回答',
     prevCard: '上一份',
     nextCard: '下一份',
     error: '這個操作暫時未能使用，請查看原有工具。',
@@ -225,7 +297,7 @@ export const dd365Texts = {
     guide: '操作說明',
     shortcuts: '投影時可用左右鍵轉頁、空白鍵計時、P 鍵畫線、Esc 鍵離開。',
     fileClass: '下載及分享',
-    report: '學習卡摘要',
+    report: '功課摘要',
     take: '用此步驟開始',
     join: '學生預覽',
     manual: '返回教師桌',
@@ -234,6 +306,74 @@ export const dd365Texts = {
     tag: '課堂',
   },
   en: {
+    leadIn: 'How to run it',
+    clarify: 'If pupils get stuck',
+    exitCheck: 'Before pupils leave',
+    planExtra: 'Pacing, prompts and assessment',
+    overlayTrial: 'Open overlay experiment',
+    notebookName: 'My practice',
+    bookName: 'Diagram book',
+    practiceHint: 'Save diagram books and practice answers separately. Checking and explanations stay private.',
+    numberScope: 'The task includes these values. Drawings, practice and answers stay private.',
+    customActivity: 'Use the values on this question. Change one variable at a time.',
+    storyName: 'Puppet story',
+    filmName: 'Edited film',
+    storySeparate: 'Save the story and edited film separately. Open each in the studio where you made it.',
+    alsoOpen: 'Another project still needs saving',
+    evidenceFull: 'Shorten your existing evidence to make room.',
+    useReading: 'Include this observation',
+    quick: 'Answer',
+    lab: 'Explore',
+    labTitle: 'My investigation',
+    lessonPlan: 'Teaching plan',
+    planPrint: 'Preview lesson plan',
+    coaching: 'How to lead',
+    tryLocal: 'Try in a student tab',
+    openPrompt: 'Back to question',
+    drafts: 'Unsaved responses',
+    myTask: 'My task',
+    otherStep: 'Change question',
+    optional: 'Optional',
+    moreEvidence: 'Add method and evidence',
+    returnFile: 'Return this PDF through your usual school channel.',
+    checkProject: 'Check Downloads for the latest project. Save again if you cancelled.',
+    checkResponse: 'Find this PDF in Downloads. If you cancelled, try again.',
+    confirmed: 'I found the file',
+    confirmPdf: 'I found the PDF',
+    stillWorking: 'Unsaved',
+    checked: 'This copy is confirmed.',
+    returnNotice: 'Now send the file to your teacher.',
+    noAuto: 'Save before leaving. Use Open project next time.',
+    privateReturn: 'Only this question is downloaded. Other drafts stay in the tab.',
+    startHere: 'Try it',
+    labWrite: 'Record a finding',
+    typeGame: 'Game',
+    typeStudio: 'Creative studio',
+    typeTool: 'Learning tool',
+    typeLab: 'Learning lab',
+    caseLabel: 'Case',
+    answersOnly: 'Project and response are saved separately.',
+    checkEdit: 'The response changed. Download a new copy.',
+    again: 'Later',
+    reviewOnly: 'Review only.',
+    privateSave: 'Keep the project file for your next visit.',
+    pendingHint: 'Save your latest changes before leaving.',
+    typedTask: 'Showing the prompt from a saved response. The activity stays as it was.',
+    outOfStep: 'Different question',
+    legacyPrompt: 'This old file has no question. Verify the current task after opening.',
+    assignmentNote: 'Student tabs keep the assigned step when the board advances.',
+    previewTitle: 'Print preview',
+    printBack: 'Back',
+    saveHTML: 'Save HTML',
+    noPrint: 'Could not open a print dialog. Save the PDF instead.',
+    printHint: 'The PDF is an image. For selectable text, save HTML or use system print.',
+    systemPrint: 'Print',
+    savePDF: 'Save PDF',
+    pdfError: 'Could not create a PDF. Open the saved HTML in a browser to print it.',
+    moveHere: 'Move here',
+    moveHint: 'Move the board here with its step, timer and marks.',
+    circleTopic: 'Preset · Circle and line (chord length)',
+    presetScope: 'Assigns the original case. Custom values, drawing and responses stay here.',
     graphics: 'Rendering',
     flat: 'Open a lighter view',
     depth: 'Open the 3D view',
@@ -257,7 +397,7 @@ export const dd365Texts = {
     disabled: 'There is nothing to undo yet.',
     original: 'Original tools',
     files: 'Files',
-    desk: 'Teach',
+    desk: 'For teachers',
     close: 'Close',
     return: 'Back to activity',
     done: 'Done',
@@ -302,7 +442,7 @@ export const dd365Texts = {
     question: 'Lesson question',
     penHint: 'Draw, or tap two endpoints. Your marks stay with this step.',
     presentHint: 'The board shows preset prompts and marks only. Stop sharing before you return to the desk.',
-    blocked: 'Window unavailable. Choose Present here.',
+    blocked: 'Window unavailable. Choose Present to use this page.',
     onPage: 'Return to this activity after presenting.',
     showWork: 'Show current work',
     showWorkHint: 'The current work will be visible. Check names, photos and answers first.',
@@ -311,56 +451,60 @@ export const dd365Texts = {
     expected: 'Outcome',
     check: 'Before class',
     choose: 'Start at',
-    handout: 'Save task sheet',
-    print: 'Print or save PDF',
+    handout: 'Save HTML sheet',
+    print: 'Preview task sheet',
     assignBody: 'Students see the chosen prompt, then enter the same example.',
     link: 'Copy task link',
     qr: 'Student task QR code',
-    noLink: 'This version is local. Present the prompt or give students the task sheet.',
-    noState:
-      'Links contain a preset step only. No session, names or answers are sent. Students need access to the site.',
+    noLink: 'Try a student tab or save a sheet here. Use the school site on other devices.',
+    noState: 'Only the activity, case and step are shared. Work and responses stay private.',
     copied: 'Link copied.',
     selectLink: 'Copy the selected address.',
     openTask: 'Start activity',
     safety: 'No responses included',
-    taskHint: 'After the activity, open Response card in Files to record a finding.',
-    filesTitle: 'Work and responses',
-    work: 'Current work',
-    continue: 'Keep editing',
-    save: 'Save project',
+    taskHint: 'Try the activity, then open Answer. Download your PDF and return it as instructed.',
+    filesTitle: 'My work',
+    work: 'Export work',
+    continue: 'Continue later',
+    save: 'Save progress',
     open: 'Open project',
-    solo: 'Class record',
-    card: 'Response card',
-    cardHint: 'Record a finding and give the file to your teacher.',
-    fileHint: 'Projects and response cards are separate. Save what you need before leaving.',
-    noFile: 'Save a response card for this activity.',
-    tip: 'Kept in this tab only. Nothing is sent automatically.',
-    safe: 'No name needed. Leave out personal details.',
-    a0: 'My prediction',
+    solo: 'For my teacher',
+    card: 'My response',
+    cardHint: 'Read the question, respond and save a PDF.',
+    fileHint: 'Projects may contain private media. Response PDFs include only the question and your answers.',
+    noFile: 'You can download a written response.',
+    tip: 'No autosave or automatic submission.',
+    safe: 'Leave out names and personal details.',
+    a0: 'My answer',
     a1: 'What I tried',
     a2: 'My evidence',
-    ph0: 'At first I thought…',
-    ph1: 'I changed…',
-    ph2: 'I noticed… so…',
-    openCard: 'Open response',
-    downloadCard: 'Save response',
-    printCard: 'Print response',
-    workCard: 'Give the .dd365card file to your teacher. Save the project separately.',
-    nothing: 'Add one observation first.',
-    wrong: 'This card cannot be used here. Check the activity and the file.',
-    replace: 'Replace this response with the selected file?',
-    replaceHint: 'Only the response card will be replaced. Your activity stays intact.',
+    ph0: 'I think … because …',
+    ph1: 'I tried …',
+    ph2: 'I observed …',
+    openCard: 'Open a response',
+    downloadCard: 'Download PDF',
+    printCard: 'Preview',
+    workCard: 'Return the original PDF yourself. It contains no project, photos or voice recordings.',
+    numberedCard: 'You can open numbered Safari copies such as .dd365card-2 without renaming them.',
+    nothing: 'Write your answer first.',
+    wrong: 'Choose a response PDF or legacy response from this activity.',
+    replace: 'Replace this answer?',
+    replaceHint: 'Unsaved text for this question will be replaced. Other tasks and projects stay intact.',
     confirm: 'Replace',
     ready: 'Download started. Check your Downloads.',
-    opened: 'Response card opened.',
+    opened: 'Response opened.',
+    reviewStudents: 'Compare student responses',
+    unrecordedPrompt: 'The original question was not recorded.',
+    restoreStepHint: 'Open these answers with the following prompt. The activity itself stays in place.',
     reviewTitle: 'Compare responses',
-    collect: 'Open student cards',
-    moreCards: 'Add cards',
-    how: 'Students save a card in Files and hand it in through your existing channel. Select several files to compare them here.',
-    accepts: 'Only .dd365card files for this activity. Up to 50 in this tab. Closing the tab clears the list.',
+    collect: 'Open student work',
+    moreCards: 'Add more',
+    how: 'Pupils download a PDF in Answer and return it through the usual school channel. Read the PDF or select several originals here to compare.',
+    accepts:
+      'Up to 50 original response PDFs or older responses from this activity. Reprinted PDFs are for reading only. Cleared when the tab closes.',
     loaded: 'Loaded',
     omit: 'Skipped',
-    badGroup: 'Check the activity, file size and the 50-card limit.',
+    badGroup: 'Check activity and original files. Up to 50 responses per session.',
     clearGroup: 'Clear these cards',
     areYouSure: 'Remove all responses from this tab?',
     stillThere: 'Your downloaded files will be untouched.',
@@ -388,55 +532,467 @@ export const dd365Texts = {
     tag: 'Class',
   },
 }
+
+
+// Author the two presets here. A public day is presentation, the stable key travels in saved work.
+import slot from '../lesson/release.json'
+
+type Pair = Record<Locale, string>
+type Task = {
+  code: string, topic: Pair, ask: Pair, doIt: Pair, explain: Pair, expect: Pair, coach: Pair[],
+  timing: Record<'5'|'10'|'20'|'probe'|'exit', Pair>
+}
+type Profile = {
+  title: Pair, description: Pair, accent: string, subjectKey: string, subject: Pair, team: 1|2|3,
+  limit: Pair, words: Record<string, Pair>, tasks: Task[]
+}
+export const activity: Profile = {
+  "title": {
+    "zh-HK": "香港交通沙盤",
+    "en": "Hong Kong in Motion"
+  },
+  "description": {
+    "zh-HK": "在香港地圖上選兩點，猜哪一條路線先到。比較步程、候車、車費和隧道費，改變出發時間，再用實測驗證。",
+    "en": "Pick two points in Hong Kong. Compare walks, waits, fares and tolls. Change your departure and check the estimates against your own observations."
+  },
+  "subjectKey": "maths",
+  "subject": {
+    "zh-HK": "數學 · 交通與統計",
+    "en": "Maths · Time and statistics"
+  },
+  "accent": "#006654",
+  "team": 2,
+  "limit": {
+    "zh-HK": "請用附近地標代替住址。工作檔含選點，切勿公開。按歷史交通及班次估算，只供課堂比較，不作導航。實測須由成人陪同，停定後記錄。",
+    "en": "Use a nearby landmark in place of your address. Work files contain map pins. Keep them private. Historical estimates for learning only, never navigation. Record when stationary with an adult."
+  },
+  "words": {},
+  "tasks": [
+    {
+      "code": "Cross",
+      "topic": {
+        "zh-HK": "維港兩岸",
+        "en": "Across the harbour"
+      },
+      "ask": {
+        "zh-HK": "灣仔碼頭到尖沙咀碼頭，航行只要八分鐘，是否八分鐘便到？",
+        "en": "An eight-minute crossing. Can you arrive in eight minutes?"
+      },
+      "doIt": {
+        "zh-HK": "先猜最快及最省錢的路線。一次只改一項，例如等候時間。",
+        "en": "Predict the fastest and cheapest. Change one input such as waiting time."
+      },
+      "explain": {
+        "zh-HK": "指出一段未在船上或車上的時間，再按整段旅程比較。",
+        "en": "Find time spent off the vehicle and compare the whole trip."
+      },
+      "expect": {
+        "zh-HK": "一條路線、兩段時間及一項假設。",
+        "en": "One route, two time components and one assumption."
+      },
+      "coach": [
+        {
+          "zh-HK": "選出最快路線，展開時間帳，找出等候佔多少。",
+          "en": "Predict a winner and read its waiting time."
+        },
+        {
+          "zh-HK": "四名成人同行，全組車費會否變成四倍？",
+          "en": "Which costs quadruple with four adults?"
+        },
+        {
+          "zh-HK": "找出一項令勝方改變的條件。",
+          "en": "Name a condition that reverses the result."
+        }
+      ],
+      "timing": {
+        "5": {
+          "zh-HK": "選出最快路線，展開時間帳，找出等候佔多少。",
+          "en": "Predict a winner and read its waiting time."
+        },
+        "10": {
+          "zh-HK": "先猜最快及最省錢的路線。一次只改一項，例如等候時間。",
+          "en": "Predict the fastest and cheapest. Change one input such as waiting time."
+        },
+        "20": {
+          "zh-HK": "比較星期二及星期日，再試不同人數。提出一個要實測的假設。",
+          "en": "Compare Tuesday and Sunday, change group size and choose an assumption to measure."
+        },
+        "probe": {
+          "zh-HK": "把全程分成步行、等候、乘搭及到達後。猜測時不要先顯示答案。",
+          "en": "Break down the trip before showing totals."
+        },
+        "exit": {
+          "zh-HK": "說明按人收費和按車收費的差異，再指出一項估算。",
+          "en": "Explain a per-person and a per-car charge and identify an estimate."
+        }
+      }
+    },
+    {
+      "code": "Street",
+      "topic": {
+        "zh-HK": "沿彌敦道",
+        "en": "Nathan Road"
+      },
+      "ask": {
+        "zh-HK": "由尖沙咀碼頭往佐敦，步行會比乘車快嗎？",
+        "en": "Can walking from the pier beat a ride to Jordan?"
+      },
+      "doIt": {
+        "zh-HK": "估計步行需時，改目的地至旺角。比較步程、等候及全程。",
+        "en": "Estimate walking time. Now try Mong Kok. Compare access, waiting and the total."
+      },
+      "explain": {
+        "zh-HK": "用距離、步速及等燈時間解釋差異。",
+        "en": "Use distance, pace and crossings to explain the gap."
+      },
+      "expect": {
+        "zh-HK": "兩個目的地的比較和一項實測計劃。",
+        "en": "Compare two destinations and propose one measurement."
+      },
+      "coach": [
+        {
+          "zh-HK": "找出每段步程，分辨車程和全程。",
+          "en": "Find every walking segment. Compare ride and trip."
+        },
+        {
+          "zh-HK": "乘港鐵前是否仍要步行？如何核實？",
+          "en": "Where is the walk before boarding the train?"
+        },
+        {
+          "zh-HK": "用自己的步速估算一公里，再比較。",
+          "en": "Estimate a kilometre at your own pace."
+        }
+      ],
+      "timing": {
+        "5": {
+          "zh-HK": "找出每段步程，分辨車程和全程。",
+          "en": "Find every walking segment. Compare ride and trip."
+        },
+        "10": {
+          "zh-HK": "估計步行需時，改目的地至旺角。比較步程、等候及全程。",
+          "en": "Estimate walking time. Now try Mong Kok. Compare access, waiting and the total."
+        },
+        "20": {
+          "zh-HK": "在實測簿選「量度步速」。由同伴計時，記錄同一段路三次的時間，套用中位數，再比三種方式。",
+          "en": "Open Measure → My walking pace. Time the same walk three times with a partner. Apply the median and compare three modes."
+        },
+        "probe": {
+          "zh-HK": "由一公里要走多少分鐘開始，再把等燈加入。只在安全地方回顧已完成的行程。",
+          "en": "Start with a kilometre. Add crossings. Review completed trips in a safe place."
+        },
+        "exit": {
+          "zh-HK": "指出一項無法從行人路網得知的因素，提出量度方法。",
+          "en": "Propose a measurement for one quantity the network cannot tell us."
+        }
+      }
+    },
+    {
+      "code": "Tunnels",
+      "topic": {
+        "zh-HK": "三隧競賽",
+        "en": "Tunnel race"
+      },
+      "ask": {
+        "zh-HK": "路牌顯示時間最短，便一定最早到公園嗎？",
+        "en": "Does the lowest sign time mean first to the park?"
+      },
+      "doIt": {
+        "zh-HK": "先猜一條隧道，讀取路牌時間及接駁路段。再改目的地。",
+        "en": "Pick a tunnel. Read sign and onward times. Change destination."
+      },
+      "explain": {
+        "zh-HK": "用相同出發時間及終點，解釋路牌和全程的分別。",
+        "en": "Hold time and destination fixed. Distinguish the sign segment from the trip."
+      },
+      "expect": {
+        "zh-HK": "一個共同終點，兩項數值及一個限制。",
+        "en": "A common destination, two values and one limit."
+      },
+      "coach": [
+        {
+          "zh-HK": "比較兩條隧道，分開路牌及接駁時間。",
+          "en": "Separate sign and onward times for two tunnels."
+        },
+        {
+          "zh-HK": "同一時刻，工作日和星期日的收費有何不同？",
+          "en": "How does the toll differ on Sunday?"
+        },
+        {
+          "zh-HK": "最快的一次是否足以代表每日？",
+          "en": "Can one fast run represent every day?"
+        }
+      ],
+      "timing": {
+        "5": {
+          "zh-HK": "比較兩條隧道，分開路牌及接駁時間。",
+          "en": "Separate sign and onward times for two tunnels."
+        },
+        "10": {
+          "zh-HK": "先猜一條隧道，讀取路牌時間及接駁路段。再改目的地。",
+          "en": "Pick a tunnel. Read sign and onward times. Change destination."
+        },
+        "20": {
+          "zh-HK": "選擇預算，查看七天的分布。用中位數、極差及例外日子說明選擇。",
+          "en": "Set a budget. Justify a choice with median, range and one exceptional day."
+        },
+        "probe": {
+          "zh-HK": "用手指從路牌指向隧道，再從隧道指向目的地。檢查比較是否公平。",
+          "en": "Trace the sign and onward portions. Ask whether the comparison is fair."
+        },
+        "exit": {
+          "zh-HK": "解釋七天中有多少天符合預算，並指出交通或費用的不確定性。",
+          "en": "Count days within budget and describe one source of uncertainty."
+        }
+      }
+    },
+    {
+      "code": "Map",
+      "topic": {
+        "zh-HK": "自選地圖",
+        "en": "My map"
+      },
+      "ask": {
+        "zh-HK": "由附近地標到學校，哪一條路線最早到達？",
+        "en": "From a landmark near home to school, which route arrives first?"
+      },
+      "doIt": {
+        "zh-HK": "點選地圖或以地名選擇兩點。各人先猜，再比較同一時刻出發的路線。",
+        "en": "Choose two places by name or on the map. Predict, then compare routes with the same departure time."
+      },
+      "explain": {
+        "zh-HK": "把步行及等候時間計入全程。指出一項資料和一項估算。",
+        "en": "Include the walk and wait. Name one observation and one estimate."
+      },
+      "expect": {
+        "zh-HK": "用時間和費用支持選擇，說出要實測的部分。",
+        "en": "Defend a choice with minutes and dollars. Name one part to measure."
+      },
+      "coach": [
+        {
+          "zh-HK": "選擇共同地標和學校，比較最快及最省錢兩條路線。",
+          "en": "Pick a shared landmark and school. Compare the fastest and least costly routes."
+        },
+        {
+          "zh-HK": "早十五分鐘出發會早十五分鐘到達嗎？",
+          "en": "If you leave 15 minutes earlier, will you arrive 15 minutes earlier?"
+        },
+        {
+          "zh-HK": "保留起點和終點，找出令你改變選擇的一項條件。",
+          "en": "Keep both pins fixed. Name one condition that would change your choice."
+        }
+      ],
+      "timing": {
+        "5": {
+          "zh-HK": "選擇共同地標和學校，比較最快及最省錢兩條路線。",
+          "en": "Pick a shared landmark and school. Compare the fastest and least costly routes."
+        },
+        "10": {
+          "zh-HK": "點選地圖或以地名選擇兩點。各人先猜，再比較同一時刻出發的路線。",
+          "en": "Choose two places by name or on the map. Predict, then compare routes with the same departure time."
+        },
+        "20": {
+          "zh-HK": "兩人一組。固定兩點，比較三個時段。用平均值和極差說明結果，分辨模型及實測的差異。",
+          "en": "Work in pairs. Hold both points fixed across three departures. Explain the mean and range, then distinguish measured times from estimates."
+        },
+        "probe": {
+          "zh-HK": "用公共地標代替住址。先遮住答案，請學生指出車程以外還有哪些時間。",
+          "en": "Use a public landmark. Hide results and ask what takes time outside the vehicle."
+        },
+        "exit": {
+          "zh-HK": "只改一項條件，再用分鐘和港元解釋選擇。不要展示私人位置。",
+          "en": "Change one condition. Justify the choice in minutes and dollars without showing private places."
+        }
+      }
+    }
+  ]
+}
+const choices = Object.fromEntries(activity.tasks.map(task => [
+  task.code, { ...task, start: '#' + task.code },
+]))
+const facilitation = {
+  byCode: Object.fromEntries(activity.tasks.map(t => [t.code,t.code])),
+  library: Object.fromEntries(activity.tasks.map(t => [t.code,t.timing])),
+}
 export const dd365Lessons = {
   main: {
-    id: '010',
-    view: 'main',
-    slug: 'yard-shadows',
-    area: 'explore',
-    subject: {
-      'zh-HK': '地理',
-      en: 'Geography',
-    },
-    team: 3,
-    doIt: {
-      'zh-HK': '為兩次小息擺放同一對上蓋，輪流查看兩個時段，再換一個位置。',
-      en: 'Place the same two canopies for both breaks. Check each time, then move one canopy.',
-    },
-    explain: {
-      'zh-HK': '受惠人數增加了，哪一組同學反而失去遮蔭？提出一個修訂。',
-      en: 'As the total rises, which group loses shade? Suggest one revision.',
-    },
-    expect: {
-      'zh-HK': '一張遮蔭方案與兩個時段的比較',
-      en: 'A shade proposal comparing both breaks',
-    },
-    limit: {
-      'zh-HK': '模型只供比較。真實校舍的結構、天氣和安全條件須另行核實。',
-      en: 'Use the model for comparisons. Real construction, weather and safety constraints need separate checks.',
-    },
-    title: {
-      'zh-HK': '操場哪裏有遮蔭？',
-      en: 'Schoolyard Shadows',
-    },
-    ask: {
-      'zh-HK': '只有兩座篷，怎樣讓更多同學在兩次小息都有遮蔭？',
-      en: 'Can two canopies shelter more pupils at both recesses?',
-    },
-    start: '',
-    dark: false,
-    accent: '#1d60ad',
-    feature: false,
+    id:slot.workKey, day:slot.day ?? '◇', view:'main', slug:slot.slug, type:slot.type,
+    subject:activity.subject, team:activity.team, title:activity.title,
+    accent:activity.accent, dark:false, limit:activity.limit, facilitation, choices,
+    ...choices[slot.preset],
   },
 }
+export const workWords: Record<string,Pair> = {
+  intro:{'zh-HK':'挑戰',en:'Challenge'}, evidence:{'zh-HK':'把觀察加入回應',en:'Add observation to response'},
+  draft:{'zh-HK':'尚未儲存',en:'Unsaved work'}, save:{'zh-HK':'儲存作品',en:'Save work'},
+  open:{'zh-HK':'開啟作品',en:'Open work'}, undo:{'zh-HK':'復原',en:'Undo'}, redo:{'zh-HK':'重做',en:'Redo'},
+  saved:{'zh-HK':'已確認取得作品檔',en:'File confirmed'}, restored:{'zh-HK':'已開啟作品',en:'Work opened'},
+  reset:{'zh-HK':'再試一次',en:'Try again'}, help:{'zh-HK':'玩法',en:'How it works'},
+  local:{'zh-HK':'作品只留在本頁。離開前請儲存作品檔。',en:'Work stays on this page. Save a file before leaving.'},
+  invalid:{'zh-HK':'無法開啟這份作品，原有進度已保留。請選擇本活動的作品檔。',en:'Choose a work file from this activity. Your work has not changed.'},
+  clearTask:{'zh-HK':'要重新開始這道題目嗎？你可以按「復原」取回這一步。',en:'Start this task again? Undo will bring this step back.'},
+  replace:{'zh-HK':'開啟作品會取代目前未儲存的進度。仍要開啟嗎？',en:'Open this file and replace unsaved work?'},
+  changes:{'zh-HK':'選取檔案期間作品有改動，請再選一次。',en:'Your work changed while opening the file. Please choose it again.'},
+  fileHint:{'zh-HK':'作品檔可繼續編輯。回應 PDF 只供分享你填寫的答案。',en:'The work file is editable. A response PDF shares the answers you enter.'},
+  more:{'zh-HK':'下一題',en:'Next task'}, previous:{'zh-HK':'上一題',en:'Previous task'},
+  ...activity.words,
+}
 
-export const dd365Files = {
-  main_primary_1: {
-    'zh-HK': '方案圖與每日數據',
-    en: 'Designs and shade data',
-  },
-  main_alternate_1: {
-    'zh-HK': '作品與輸出',
-    en: 'Activity outputs',
-  },
+// Fixed-route investigations. Keep the instructions, evidence and classroom printout in sync.
+export const journeyWords: Record<string,Pair> = {
+  bellTitle:{'zh-HK':'同一個鐘聲，哪條路趕得及？',en:'One bell. Which routes make it?'},
+  planning:{'zh-HK':'{time} 出發，把終點當作集合地點。',en:'Leave at {time}. Treat the destination as your meeting point.'},
+  allDays:{'zh-HK':'七天',en:'7 days'},
+  schoolDays:{'zh-HK':'星期一至五',en:'Mon–Fri'},
+  bell:{'zh-HK':'鐘聲時間',en:'Bell time'},
+  early:{'zh-HK':'提早抵達',en:'Arrive early by'},
+  budget:{'zh-HK':'限制全組費用',en:'Limit group cost'},
+  by:{'zh-HK':'最遲抵達',en:'Arrive by'},
+  planEquation:{'zh-HK':'{bell} 減 {early} → {target} 或以前',en:'{bell} less {early} → by {target}'},
+  planCap:{'zh-HK':'全組上限',en:'Group limit'},
+  unlimited:{'zh-HK':'只計時間',en:'Time only'},
+  noData:{'zh-HK':'缺數據',en:'No data'},
+  spare:{'zh-HK':'餘 {min}',en:'{min} spare'},
+  late:{'zh-HK':'遲 {min}',en:'{min} late'},
+  left:{'zh-HK':'餘 {cash}',en:'{cash} left'},
+  over:{'zh-HK':'超額 {cash}',en:'{cash} over'},
+  met:{'zh-HK':'天達標',en:'days met'},
+  latest:{'zh-HK':'試由 {time} 出發',en:'Try leaving at {time}'},
+  noStart:{'zh-HK':'測試時段內，沒有同一出發時間能每天達標。',en:'No single start in the tested window meets the target every day.'},
+  sameStart:{'zh-HK':'目前已是最遲可行的出發時間。',en:'This is already the latest qualifying start.'},
+  latestLabel:{'zh-HK':'最遲可行的出發時間',en:'Latest qualifying start'},
+  arrivalLegend:{'zh-HK':'✓ 達標　× 遲到　$ 超額　×$ 兩者皆是。到達時間向上取整至分鐘。',en:'✓ Met   × Late   $ Over budget   ×$ Both. Arrivals round up to the minute.'},
+  arrivalLimit:{'zh-HK':'用 2026 年 12 月 7 至 13 日的資料，每五分鐘試算一次（07:45 至 19:30）。只反映所選樣本，不能保證下次準時。',en:'Starts tested at five-minute intervals from 07:45 to 19:30 using 7–13 Dec 2026. These samples cannot guarantee a future arrival.'},
+  planSave:{'zh-HK':'保留目標及目前出發時間',en:'Keep target and current start'},
+  planRemove:{'zh-HK':'移除目標',en:'Remove target'},
+  planEdit:{'zh-HK':'調整目標',en:'Edit target'},
+  planSaved:{'zh-HK':'已保留目標。改動出發時間，看看達標天數如何改變。',en:'Target kept. Move the start time to test how many days qualify.'},
+  planTried:{'zh-HK':'已改為 {time} 出發，鐘聲不變。請重新預測。',en:'Starting at {time} with the same bell. Make a fresh prediction.'},
+  planRemoved:{'zh-HK':'已移除到達目標。原有路線和記錄已保留。',en:'Arrival target removed. Routes and records kept.'},
+  planReminder:{'zh-HK':'已保留鐘聲目標。先猜一條路線，再查看達標天數。',en:'Bell target kept. Make a prediction to see the day counts.'},
+  replayDays:{'zh-HK':'達標天數按所選日子計算，與本局排名分開。',en:'Counts cover the selected days, independently of the race ranking.'},
+  planRace:{'zh-HK':'全組上限與「限額內最快」共用。改動上限後，須重新預測該局。',en:'The group limit is shared with the budget race. A new limit needs a new prediction in that race.'},
+  planRange:{'zh-HK':'{period} · {title} · {limit}',en:'{period} · {title} · {limit}'},
+  timing:{'zh-HK':'全程時間',en:'Trip time'},
+  amount:{'zh-HK':'全組費用',en:'Group cost'},
+  costUnit:{'zh-HK':'港元',en:'HKD'},
+  timeUnit:{'zh-HK':'分鐘',en:'min'},
+  weekly:{'zh-HK':'同一時間，跨日比較',en:'Same start, different days'},
+  sameDepart:{'zh-HK':'2026 年 12 月 7 至 {end} 日，每天 {time} 出發。',en:'7–{end} Dec 2026. Leave at {time} each day.'},
+  whichSteady:{'zh-HK':'哪條路線的極差最小？選一條驗證。',en:'Which route has the smallest range? Pick one to test.'},
+  steadyHint:{'zh-HK':'對照最高和最低的數值。極差相同時，可有多個答案。',en:'Compare the highest and lowest values. Ties are possible.'},
+  steadyRight:{'zh-HK':'你的選擇有最小的極差。',en:'Your choice has the smallest range.'},
+  steadyElse:{'zh-HK':'再比較兩端的差距。',en:'Compare the gap between the two ends.'},
+  smallest:{'zh-HK':'極差最小的是 {names}（{value}）。',en:'Smallest range · {names} ({value}).'},
+  ranked:{'zh-HK':'由小至大排列',en:'Lowest to highest'},
+  middle:{'zh-HK':'第 {n} 項是中位數',en:'Median at position {n}'},
+  range:{'zh-HK':'極差',en:'Range'},
+  mean:{'zh-HK':'平均數',en:'Mean'},
+  median:{'zh-HK':'中位數',en:'Median'},
+  winners:{'zh-HK':'勝出',en:'Wins'},
+  route:{'zh-HK':'路線',en:'Route'},
+  winsBy:{'zh-HK':'勝出按「{goal}」計算，並列各計一次。',en:'Wins use the “{goal}” race rule. Each tied route counts.'},
+  allNumbers:{'zh-HK':'查看每天數值及勝出次數',en:'Daily values and wins'},
+  weekLimit:{'zh-HK':'這是一週的模型估算。數值經四捨五入，排名按原值計算。極差小不代表最快或最省錢。',en:'One modelled week. Values are rounded for display only. A smaller range does not mean a faster or cheaper trip.'},
+  dataNote:{'zh-HK':'{period} {time} · {places} · {route} · {metric}中位數 {median}，極差 {range}。',en:'{period} {time} · {places} · {route} · {metric} median {median}, range {range}.'},
+  addNote:{'zh-HK':'把數據加入筆記',en:'Add figures to notes'},
+  noteAdded:{'zh-HK':'已加入筆記。請寫下你的選擇和理由。',en:'Figures added. Explain your choice in your own words.'},
+  noRoom:{'zh-HK':'筆記餘下空間不足。原文已保留，請先縮短筆記。',en:'There is not enough space. Shorten the note first. Your text is unchanged.'},
+  csv:{'zh-HK':'下載七天數據',en:'7-day CSV'},
+  weekdayCsv:{'zh-HK':'下載平日數據',en:'Mon–Fri CSV'},
+  bellScope:{'zh-HK':'鐘聲試算',en:'Bell check'},
+  studyScope:{'zh-HK':'統計樣本',en:'Statistical sample'},
+  tollTime:{'zh-HK':'估計過隧道收費點',en:'Toll point at about'},
+  paceDelta:{'zh-HK':'全程估算按未取整數值相加。',en:'Totals use unrounded times.'},
+  print:{'zh-HK':'列印調查表',en:'Print report'},
+  compareWait:{'zh-HK':'再等多久，才會改選另一條路？',en:'How much extra waiting changes your choice?'},
+  compareWalk:{'zh-HK':'步速改變，哪條路最先到？',en:'Does a different pace change the winner?'},
+  compareCar:{'zh-HK':'隧道費最低，全程也最便宜嗎？',en:'Does the lowest toll give the lowest total?'},
+  extraWait:{'zh-HK':'額外候船時間',en:'Extra ferry wait'},
+  speed:{'zh-HK':'步速',en:'Walking pace'},
+  runningRate:{'zh-HK':'每公里行車成本',en:'Running cost per km'},
+  keepTry:{'zh-HK':'用此條件重試',en:'Retry with this change'},
+  scratch:{'zh-HK':'試調滑桿，原來的結果會保留至重試。',en:'Move the slider to explore. Your race stays unchanged until you retry.'},
+  waiting:{'zh-HK':'等候',en:'Wait'},
+  ride:{'zh-HK':'船程',en:'Crossing'},
+  board:{'zh-HK':'上落船',en:'Board and exit'},
+  walkKey:{'zh-HK':'步行及等燈',en:'Walk and crossings'},
+  otherTime:{'zh-HK':'其餘路程',en:'Rest of trip'},
+  toll:{'zh-HK':'隧道費',en:'Toll'},
+  running:{'zh-HK':'行車成本',en:'Running'},
+  parking:{'zh-HK':'泊車費',en:'Parking'},
+  wholeCar:{'zh-HK':'每輛車只計一次隧道費、行車成本和泊車費。',en:'Count the toll, running and parking costs once per car.'},
+  trialWinner:{'zh-HK':'試算 · {goal}　{result}',en:'Trial · {goal}　{result}'},
+  signRead:{'zh-HK':'路牌 {sign} → 全程 {trip}',en:'Sign {sign} → full trip {trip}'},
+  original:{'zh-HK':'原值',en:'Original'},
+  matches:{'zh-HK':'實測中位數與本次估算相同。',en:'The measured median matches this estimate.'},
+  slower:{'zh-HK':'實測中位數較本次估算慢約 {delta}。',en:'The measured median is about {delta} slower than this estimate.'},
+  faster:{'zh-HK':'實測中位數較本次估算快約 {delta}。',en:'The measured median is about {delta} faster than this estimate.'},
+  oneRecord:{'zh-HK':'只有一次記錄，未能比較波動。',en:'One record cannot show variation.'},
+  recorded:{'zh-HK':'已加入 {route} 的實測記錄。',en:'Added a measurement for {route}.'},
+  note:{'zh-HK':'你會選哪條路？用時間和費用說明理由，並指出一項限制。',en:'Which route would you choose? Use time and cost to explain, and give one limitation.'},
+  realPlace:{'zh-HK':'回到自選地圖',en:'Back to My map'},
+  placesTip:{'zh-HK':'用同一方法比較兩個公共地點。地圖保留原有設定，請勿輸入住址。',en:'Use the same method for two public places. Map settings stay separate. Do not enter a home address.'},
+  tripTitle:{'zh-HK':'更換起點和終點',en:'Change the endpoints'},
+  tripCross:{'zh-HK':'選擇灣仔與尖沙咀的公共地點。按「起」或「終」放大附近街道，看看要走多遠才到碼頭。',en:'Pick places in Wan Chai and Tsim Sha Tsui. Press S or F to see the streets. How far is the walk to the pier?'},
+  tripStreet:{'zh-HK':'選擇兩個地點。按「起」或「終」找出附近的車站。把終點由佐敦站改為戲曲中心，步行會更快嗎？',en:'Pick two places. Press S or F to find nearby stations. Would walking win if you switched from Jordan to Xiqu Centre?'},
+  tripTunnels:{'zh-HK':'選擇九龍及港島的公共地點。按「起」或「終」看附近街道。哪條隧道出口較近終點？',en:'Pick places in Kowloon and on Hong Kong Island. Press S or F to see nearby streets. Which tunnel exits nearest the finish?'},
+  dayTitle:{'zh-HK':'設定出發時間',en:'Set the start'},
+  dayTip:{'zh-HK':'按日期與時間，選擇星期幾及出發時刻。比較兩次結果時，只改一項條件。',en:'Tap the date and time to change the day or departure. Change one setting at a time for a fair comparison.'},
+  goalTitle:{'zh-HK':'怎樣才算勝出？',en:'What counts as a win?'},
+  goalTip:{'zh-HK':'試選「限額內最快」，再拖動全組預算。若沒有路線符合條件，也可以選「全部超出預算」。',en:'Try Within budget. Set the group limit. If nothing fits, pick All over budget.'},
+  pickTitle:{'zh-HK':'選一條路線',en:'Pick a route'},
+  pickTip:{'zh-HK':'先點選你的預測，再按「出發」。已有結果時，點選路線可查看分段時間和費用。',en:'Pick a route, then start the race. After the race, tap any route to inspect each part.'},
+  seeTitle:{'zh-HK':'早到幾分鐘？',en:'How early?'},
+  seeTip:{'zh-HK':'出發後按「趕得及嗎？」，設定鐘聲和提早抵達時間，試用能每天達標的出發時刻。',en:'After racing, open On time? Set a bell and buffer, then try a start that works across the sample.'},
+  proofTitle:{'zh-HK':'用數據說明選擇',en:'Support a choice'},
+  proofTip:{'zh-HK':'開啟「七天比較」，選出極差最小的路線。將數據加入筆記，再寫下理由，離開前儲存作品。',en:'Open 7 days. Find the smallest range and add the figures to your notes. Explain your choice and save your work.'},
+  groupRemaining:{'zh-HK':'全組餘額 {cash}',en:'Group balance {cash}'},
+  lessSecond:{'zh-HK':'不足 1 秒',en:'less than 1 s'},
+  fieldLimit:{'zh-HK':'實測時段和模型的日期或時間可以不同，差距未必由路線造成。',en:'Field observations may come from another time or date. A difference need not be caused by the route.'},
+  dayExcluded:{'zh-HK':'本局為週末，另列的達標天數只計星期一至五。',en:'This race is at the weekend. The day counts cover Monday to Friday only.'},
+
+  aimFast:{'zh-HK':'哪條路線最先到達？',en:'Which route arrives first?'},
+  aimPrice:{'zh-HK':'哪條路線最省錢？',en:'Which route costs least?'},
+  aimLimit:{'zh-HK':'預算之內，哪條路線最快？',en:'Fastest within budget?'},
+  pickWhere:{'zh-HK':'點選圖上路線或選項，再按「出發」。',en:'Tap a line on the map or pick a route, then start.'},
+  panelWalk:{'zh-HK':'{dist} 米，等燈 {n} 次',en:'{dist} m and {n} crossings'},
+  panelBus:{'zh-HK':'步行至車站，再等候巴士',en:'Walk to the stop and wait'},
+  panelOneStop:{'zh-HK':'步行至尖沙咀站，乘車 1 站',en:'Walk to Tsim Sha Tsui, ride 1 stop'},
+  panelTrain:{'zh-HK':'步行至尖沙咀站，乘車 {n} 站',en:'Walk to Tsim Sha Tsui, ride {n} stops'},
+  panelBoat:{'zh-HK':'等船、上落船及航行',en:'Wait, board and cross'},
+  panelRail:{'zh-HK':'前往會展站，在紅磡轉車',en:'Walk to Exhibition Centre, change at Hung Hom'},
+  panelCar:{'zh-HK':'{km} 公里，另計泊車時間',en:'{km} km plus time to park'},
+  panelSign:{'zh-HK':'路牌 {n} 分鐘 · 全程 {km} 公里',en:'Sign {n} min · full route {km} km'},
+  raceNow:{'zh-HK':'出發 · {pick}',en:'Start · {pick}'},
+  playAlong:{'zh-HK':'看看哪一段花時間',en:'Watch where the time goes'},
+  yourGuess:{'zh-HK':'你的選擇','en':'Your pick'},
+  resultsNow:{'zh-HK':'查看結果',en:'See results'},
+  yourResult:{'zh-HK':'比較你的選擇',en:'How your pick compares'},
+  timeAhead:{'zh-HK':'{lead}比{other}快 {delta}',en:'{lead} beats {other} by {delta}'},
+  cheaper:{'zh-HK':'{lead}比{other}省 {cash}',en:'{lead} saves {cash} over {other}'},
+  extraCost:{'zh-HK':'較快的路線全組多付 {cash}。',en:'The faster trip costs {cash} more for the group.'},
+  saving:{'zh-HK':'全組還節省了 {cash}。',en:'The group also saves {cash}.'},
+  equalCost:{'zh-HK':'兩條路線的全組費用相同。',en:'The group cost is the same on both routes.'},
+  extraTime:{'zh-HK':'較便宜的選擇多花 {delta}。',en:'The cheaper option takes {delta} longer.'},
+  savingTime:{'zh-HK':'較便宜的選擇也快 {delta}。',en:'It also arrives {delta} sooner.'},
+  equalTime:{'zh-HK':'兩條路線同時到達。',en:'Both arrive at the same time.'},
+  under:{'zh-HK':'{lead} 符合限額，尚餘 {cash}。',en:'{lead} fits with {cash} left.'},
+  noFit:{'zh-HK':'最低費用為 {cash}，仍欠 {gap}。',en:'The lowest cost is {cash}, still {gap} over.'},
+  onlyFit:{'zh-HK':'只有 {lead} 符合限額',en:'Only {lead} fits'},
+  myOver:{'zh-HK':'你選的 {other} 超額 {cash}',en:'Your pick, {other}, is {cash} over'},
+  draw:{'zh-HK':'{names} 並列勝出',en:'Tied winners · {names}'},
+  noChange:{'zh-HK':'全組費用相同，看看時間有何不同。',en:'Same group cost. Check the times.'},
+  detailHint:{'zh-HK':'點選結果查看分段時間和全組費用。',en:'Open a result for times and group costs.'},
+  changeClock:{'zh-HK':'調整出發時間',en:'Edit departure'},
+  marked:{'zh-HK':'示意圖 · 非導航',en:'Diagram only'},
+  shortGoal:{'zh-HK':'限額內最快',en:'Budget'},
+  journeyLine:{'zh-HK':'門到門估算 · 全組費用',en:'Door to door · group cost'},
+  contrastTag:{'zh-HK':'這次改了甚麼？',en:'What changed?'},
+  chooseOnMap:{'zh-HK':'點選圖上路線或選項。用方向鍵切換選擇，再按「出發」。',en:'Select a route on the map or use the arrow keys on the choices. Start the race.'},
+  replayTip:{'zh-HK':'觀察每條路線何時等候。可隨時暫停或按「看結果」。',en:'Notice when each route has to wait. Pause or skip to Results at any time.'},
+  pickAgain:{'zh-HK':'重猜',en:'Try again'},
+  tripStart:{'zh-HK':'起',en:'S'},
+  tripEnd:{'zh-HK':'終',en:'F'},
+  pairPrompt:{'zh-HK':'情境 {tag} · {title}',en:'Case {tag} · {title}'},
+
 }

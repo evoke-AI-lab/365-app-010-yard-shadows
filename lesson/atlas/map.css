@@ -1,0 +1,478 @@
+/* The map and its controls are local to the fourth activity. */
+#app .hk{
+ --ink:#006954;--ink-dark:#095445;--softgreen:#e6f5ed;--quiet:#516777;
+ --edge:#d9e3e4;--panel:0 4px 15px #193e4922,0 1px 3px #193e4912;
+ background:#fff;font-variant-numeric:tabular-nums;isolation:isolate
+}
+#app .hk :where(button,select):focus-visible,#app .hk-found button:focus-visible{outline:3px solid #0361b8;outline-offset:1px;z-index:3}
+#app .hk .btn,#app :is(.hk-choice,.hk-settings,.hk-examples,.hk-lab,.hk-detail) .btn{min-height:44px}
+#app .hk button svg,#app .hk-choice svg,#app .hk-examples svg{flex:none}
+#app .hk-top{padding:7px 18px;display:flex;align-items:center;gap:12px;justify-content:space-between;border-bottom:1px solid var(--edge)}
+#app .hk .seg{background:#eff3f3;padding:3px}
+#app .hk .seg .btn{font-size:14px;border-radius:9px;min-height:42px;padding:8px 19px}
+#app .hk .seg [aria-pressed=true]{background:#006954;color:#fff;box-shadow:none}
+#app .hk-extras{display:flex;gap:6px;align-items:center}
+#app .hk-extras .btn{color:var(--quiet);padding:6px 10px}
+#app .hk-work{display:grid;grid-template-columns:minmax(0,1fr) clamp(372px,30.5vw,480px);height:clamp(598px,calc(100dvh - var(--top,126px)),1220px);min-width:0;background:white}
+#app .hk-stage{position:relative;isolation:isolate;min-width:0;display:flex;flex-direction:column;align-items:stretch;background:#ecf1e9}
+#app .hk-surface{position:relative;isolation:isolate;flex:1;min-height:0;overflow:hidden}
+#app :is(#hk-map,#hk-run){position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+#app #hk-map{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:-4px}
+#app #hk-run{pointer-events:none}
+#app .hk-pins{display:flex;align-items:stretch;border-radius:18px;position:absolute;left:18px;top:18px;width:min(352px,calc(100% - 94px));z-index:3;box-shadow:var(--panel);background:#fff;padding:4px 0 4px 6px}
+#app .hk-pins>div{position:relative;flex:1;min-width:0}
+#app .hk-pins>div:before{content:"";position:absolute;top:50%;left:47px;right:12px;border-bottom:1px solid var(--edge);pointer-events:none}
+#app .hk-pins>div:after{content:"";position:absolute;top:calc(50% - 9px);height:18px;left:22px;border-left:3px dotted #c8d3d3;pointer-events:none}
+#app .btn.hk-pin{display:flex;width:100%;background:none;padding:8px 9px;border:1px solid transparent;gap:10px;justify-content:flex-start;min-height:53px;text-align:left;line-height:1.2}
+#app .btn.hk-pin i{font-style:normal;display:grid;place-items:center;background:#006954;color:white;width:27px;height:27px;flex-shrink:0;border-radius:50%;font-size:14px;font-weight:780}
+#app .btn.hk-pin.b i{background:#bd4527}
+#app .btn.hk-pin span{min-width:0;display:block;flex:1}
+#app .btn.hk-pin b,#app .hk-route-name b{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#app .btn.hk-pin b{font-size:16px}
+#app .btn.hk-pin small{display:block;color:var(--quiet);font-size:11px;margin-bottom:2px}
+#app .btn.hk-pin svg{color:#72858c}
+#app .btn.hk-pin.chosen{background:#ecf8f2;border-color:var(--ink)}
+#app .btn.hk-swap{align-self:center;flex:none;width:46px;color:#245463;background:none;border:0;border-left:1px solid var(--edge);border-radius:0;padding:7px}
+#app .hk-prompt{position:absolute;left:18px;top:142px;display:flex;align-items:center;gap:5px;background:#fffef9ed;color:#415d67;border-radius:11px;padding:7px 11px;box-shadow:0 2px 6px #193e4910;font-size:12px;font-weight:600;max-width:min(352px,calc(100% - 94px));pointer-events:none}
+#app .hk-buttons{position:absolute;top:18px;right:18px;display:flex;align-items:center;flex-direction:column;gap:10px}
+#app .hk-buttons>*,#app .hk-runbar,#app .hk-pickbar,#app .hk-pop,#app .hk-replay,#app .hk-key{box-shadow:var(--panel)!important;background:white;border-radius:14px}
+#app .hk-buttons>div{display:flex;flex-direction:column;position:relative}
+#app .hk-buttons>div::after{content:"";position:absolute;top:50%;left:10px;right:10px;border-bottom:1px solid var(--edge);pointer-events:none}
+#app .btn.hk-ball{height:46px;min-width:44px;width:46px;border-color:transparent;border-radius:14px;padding:0;color:#234759}
+#app .btn.hk-ball.active{background:var(--ink);color:#fff}
+#app .hk-runbar,#app .hk-pickbar,#app .hk-pop,#app .hk-replay{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;display:flex;align-items:center;padding:5px;max-width:calc(100% - 26px);white-space:nowrap}
+#app .hk-runbar{border-radius:50px}
+#app .hk-runbar .btn,#app .hk-pickbar .btn{border-radius:30px;font-size:15px;padding:11px 19px}
+#app .hk-pickbar b{padding:4px 13px}
+#app .hk-pop{width:340px;display:block;border-radius:16px;padding:0 12px 12px}
+#app .hk-pop>div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#app .hk-pop .btn:not(.hk-ball){flex:1;min-width:0}
+#app .hk-pop strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .btn.hk-terra{color:white;background:#b2462d}
+#app .hk-place-mark{position:absolute;left:0;top:0;color:#0f334d;filter:drop-shadow(0 1px 2px white);pointer-events:none}
+#app .hk-place-mark svg{display:block;fill:#ffd363}
+#app .hk-attribution{display:flex;position:absolute;bottom:0;left:0;right:0;justify-content:space-between;align-items:end;pointer-events:none;z-index:-1}
+#app .hk-attribution .btn.flat{font-size:10.5px;background:#ffffffe8;color:#3b5062;padding:4px 7px;border-radius:6px 0 0 0;min-height:20px;pointer-events:auto}
+#app .hk-scale{font-size:11px;line-height:1.25;white-space:nowrap;text-align:center;display:block;margin:0 0 7px 10px;border:2px solid #375267;border-top:none;background:#ffffffcf;font-weight:700;min-width:34px}
+#app .hk-key{display:flex;gap:8px;align-items:center;padding:8px 13px;position:absolute;right:85px;top:18px;font-size:12px;font-weight:700}
+#app .hk-key em,#app .hk-breakdown em{display:inline-block;width:9px;height:9px;margin-right:4px;background:#cc3854;border-radius:3px}
+#app .hk-key span:nth-child(3) em{background:#de871b}
+#app .hk-key span:nth-child(4) em{background:#16846d}
+#app .hk-crosshair{position:absolute;left:50%;top:50%;width:28px;height:28px;transform:translate(-50%,-50%);border:2px solid #134060;border-radius:50%;filter:drop-shadow(1px 1px 2px white);pointer-events:none;display:none}
+#app .hk-crosshair:after,#app .hk-crosshair:before{content:"";position:absolute;left:50%;top:50%;height:2px;background:#134060;width:34px;transform:translate(-50%,-50%)}
+#app .hk-crosshair:before{transform:translate(-50%,-50%) rotate(90deg)}
+#app #hk-map:focus-visible~.hk-crosshair,#app .hk-crosshair.visible{display:block}
+#app .hk-side{min-width:0;min-height:0;display:flex;flex-direction:column;position:relative;padding:14px 16px 13px;border-left:1px solid var(--edge);overflow:auto;background:#fff;box-shadow:-5px 0 18px #18374009}
+#app .hk-side>*{flex-shrink:0}
+#app .hk-timing,#app .hk-timing>div{display:flex;align-items:center;gap:5px}
+#app .hk-timing{justify-content:space-between;margin-bottom:9px;flex-wrap:wrap}
+#app .hk-timing .btn{padding:8px 10px;font-size:14px}
+#app .hk-timing .btn.flat{padding-inline:5px}
+#app .hk-timing .btn[data-a=hk-time]{padding-left:0}
+#app .hk-timing .btn[data-a=hk-time] strong{font-size:18px}
+#app .hk-timing .btn[data-a=hk-time] svg{color:var(--ink)}
+#app .hk-timing .btn[data-a=hk-shift]{width:43px;font-weight:700;padding-inline:2px;color:#36576c;background:#f5f8f8;border-color:#e5eced}
+#app .hk-timing .btn[data-a=hk-settings]{color:#185844}
+#app .hk-sort{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid #e5ebea;background:#f3f6f5;border-radius:13px}
+#app .hk-sort .btn{padding:7px 4px;font-size:14px;flex:1;white-space:nowrap;color:#526977;background:none;border-color:transparent;border-radius:10px}
+#app .hk-sort .btn[aria-pressed=true]{color:#006550;border-color:#c5e1d5;background:white;box-shadow:0 2px 4px #29503b0c}
+#app .hk-meta,#app .hk-lesson,#app .hk-chosen,#app .hk-feedback{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#app .hk-meta{padding:16px 3px 10px;font-size:12px;color:var(--quiet)}
+#app .hk-meta strong{font-size:15px;color:var(--main)}
+#app .hk-cards{display:flex;flex-direction:column;gap:8px;padding:2px 2px 10px;margin:0 -2px;flex:1;min-height:210px;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#app .hk-option-row{display:grid;flex:none;grid-template-columns:minmax(0,1fr) 42px;border:1px solid var(--edge);background:white;border-radius:15px;position:relative}
+#app .hk-option-row.is-active{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);background:color-mix(in srgb,var(--ink) 5%,white)}
+#app .btn.hk-line{min-width:0;justify-content:flex-start;text-align:left;gap:11px;padding:12px 0 12px 12px;border-color:transparent;background:none;border-radius:15px}
+#app .hk-mode{display:grid;place-items:center;width:42px;height:42px;flex:none;background:color-mix(in srgb,var(--ink) 10%,white);color:var(--ink);border-radius:14px}
+#app .hk-route-name{flex:1;min-width:0}
+#app .hk-route-name b{font-size:15px;color:#152f40}
+#app .hk-route-name small{color:var(--quiet);font-size:12px;font-weight:540;display:block;margin-top:4px;overflow-wrap:anywhere}
+#app .hk-figures{text-align:right;flex:none;line-height:1.1}
+#app .hk-figures b{font-size:22px;display:block;color:var(--ink);letter-spacing:-.025em}
+#app .hk-figures b small{font-size:13px}
+#app .hk-figures span{display:block;font-size:14px;font-weight:700;margin-top:4px}
+#app .btn.hk-go{padding:0;align-self:stretch;color:#778a99;border:none;background:none;min-width:40px;width:42px;border-radius:0 15px 15px 0}
+#app .hk-chosen{margin:0 10px 0 15px;grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--ink) 20%,white);font-size:13px;color:var(--ink);font-weight:700}
+#app .hk-chosen .btn{background:none;padding:4px 5px;min-height:40px;font-size:13px;color:var(--ink)}
+#app .hk-lesson{border-top:1px solid var(--edge);padding-top:11px;font-weight:570;color:#3c5364}
+#app .hk-lesson p{font-size:13px;line-height:1.6;text-wrap:pretty;max-width:25ch}
+#app .hk-lesson .btn{flex:none;padding:7px 11px;font-size:13px}
+#app .hk-helper,#app .hk-after{padding:7px 5px}
+#app .hk-game,#app .hk-none,#app .hk-loading{display:flex;flex-direction:column;gap:14px;padding:36px 10px;text-align:center;justify-content:center;align-items:center}
+#app .hk-none>svg,#app .hk-loading svg{color:var(--ink)}
+#app .hk-none p,#app .hk-game p,#app .hk-loading span{color:var(--quiet);font-size:14px}
+#app .hk-game h2,#app .hk-none h3{line-height:1.55;font-weight:750}
+#app .hk-game .hk-two{width:100%;gap:10px}
+#app .hk-game .hk-two .btn{display:flex;flex-direction:column;gap:7px;border-radius:14px;padding:15px;line-height:1.3}
+#app .hk-feedback{background:#eef7f0;border-radius:9px;margin:6px 0 0;padding:0 0 0 9px;font-size:13px;color:var(--ink)}
+#app .hk-feedback .btn{padding:5px 10px;flex:none}
+#app .hk-loading{min-height:calc(100dvh - 160px);padding:28px;background:#f5f8f5}
+#app .hk-loading progress{height:7px;width:min(250px,80vw);accent-color:#006954}
+body:has(.hk-large){overflow:hidden}
+#app .hk-large{position:fixed;inset:0;z-index:1100}
+#app .hk-large .hk-work{height:100dvh;display:flex;flex-direction:column}
+#app .hk-large .hk-stage{flex:1;min-height:0}
+#app .hk-large .hk-top,#app .hk-large .hk-side{display:none}
+#app .hk-replay{flex-direction:column;width:min(585px,calc(100% - 30px));gap:2px;padding:6px 12px 12px;white-space:normal}
+#app .hk-replay>div{display:flex;gap:9px;align-items:center;width:100%}
+#app .hk-replay output{font-weight:730;font-size:18px}
+#app #hk-play-at{flex:1;min-width:30px;height:38px}
+#app .hk-replay .btn{padding:7px}
+#app .hk-runner{display:grid;flex:1;min-width:0;grid-template-columns:26px minmax(0,1fr);align-items:center;gap:0 6px;color:var(--ink);position:relative;border-bottom:4px solid #e7eded;text-align:left;padding-bottom:6px}
+#app .hk-runner b{font-size:13px;font-weight:700;border-radius:100%;height:26px;width:26px;display:grid;place-items:center;background:var(--ink);color:white;grid-row:span 2}
+#app .hk-runner span,#app .hk-runner small{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:740}
+#app .hk-runner small{font-size:12px;font-weight:550;color:#435b69}
+#app .hk-runner em{background:var(--ink);height:4px;width:100%;position:absolute;bottom:-4px;left:0;transform-origin:0 50%}
+#app .hk .btn.hk-line[aria-pressed=true]{color:var(--main);border-color:transparent;box-shadow:none;background:transparent}
+#app .hk .seg .btn[aria-pressed=true]{background:#006954;color:#fff;box-shadow:none}
+#app .hk .hk-sort .btn[aria-pressed=true]{color:#006550;border-color:#c5e1d5;background:white;box-shadow:0 2px 4px #29503b0c}
+#app .hk-row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+#app .hk-row small{font-size:12px;color:var(--muted)}
+#app .hk-help{color:var(--muted);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+#app .hk-label{color:#006954;font-size:13px;font-weight:700;letter-spacing:.025em}
+#app .hk-choice,#app .hk-settings,#app .hk-detail,#app .hk-notes,#app .hk-examples{display:flex;flex-direction:column;gap:12px}
+#app .hk-field{display:flex;position:relative;align-items:center}
+#app .hk-field svg{color:var(--a);position:absolute;left:13px}
+#app input#hk-query{width:100%;padding:12px 14px 12px 42px;font-size:16px;border:1px solid #95b7af;min-height:48px}
+#app .hk-choice .hk-row .btn{flex:1;font-size:14px;padding-inline:5px}
+#app .hk-filter,#app .hk-quick{display:flex;align-items:stretch;gap:5px;flex-wrap:wrap}
+#app .hk-filter .btn,#app .hk-quick .btn{padding:7px 9px;font-size:13px;flex:auto;min-width:43px}
+#app #hk-result-label{color:var(--muted);font-weight:660;font-size:12.5px}
+#app .hk-found{max-height:clamp(184px,40vh,520px);overflow:auto;overscroll-behavior:contain}
+#app .hk-option{display:flex;align-items:stretch;gap:5px;border-top:1px solid var(--line)}
+#app .hk-option .btn{border:none;text-align:left;justify-content:flex-start;padding:12px 7px;gap:10px;min-width:0}
+#app .hk-option .btn[data-a=hk-place]{flex:1}
+#app .hk-option .btn[data-a=hk-look]{width:46px;justify-content:center}
+#app .hk-option .btn>svg,#app .hk-examples svg{color:#1b6e60}
+#app .hk-option span,#app .hk-examples span{flex:1;font-size:15px;overflow-wrap:anywhere;white-space:normal}
+#app .hk-option small,#app .hk-examples small,#app .hk-notes small,#app .hk-detail small,#app .hk-log small{display:block;color:#526778;line-height:1.5;font-size:12px;font-weight:500;margin-top:3px}
+#app .hk-option em{font-style:normal;font-weight:550;font-size:12px;color:#577078}
+#app .hk-examples .btn{padding:14px 14px;justify-content:flex-start;text-align:left;gap:15px}
+#app .hk-examples .btn b{color:var(--a);font-size:18px}
+#app .hk-depart,#app .hk-two{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;min-width:0}
+#app .hk-two{grid-template-columns:1.35fr 1fr}
+#app .hk-settings label,#app .hk-lab label{display:block;font-weight:675;font-size:14px;min-width:0}
+#app .hk-settings label select,#app .hk-lab label input{width:100%;font-size:16px;font-weight:540;display:block;margin-top:6px}
+#app .hk-settings details,#app .hk-notes details{border-top:1px solid var(--line)}
+#app .hk-settings summary,#app .hk-notes summary{padding:13px 3px;min-height:44px;font-weight:720}
+#app .hk-settings .hk-slider>span{display:flex;justify-content:space-between;gap:10px}
+#app .hk-slider output{color:var(--a);flex:none}
+#app .hk-settings input[type=range]{width:100%;height:30px;margin:0}
+#app .hk-settings .hk-slider{margin:5px 0 8px}
+#app .hk-settings-footer{position:sticky;bottom:0;background:white;padding:12px 0;display:flex;gap:10px;border-top:1px solid var(--line);margin-bottom:-12px}
+#app .hk-settings-footer .primary{flex:1}
+#app .hk-notes{gap:4px}
+#app .hk-notes details p{font-size:14px;color:#415a6a;line-height:1.7;padding-bottom:14px}
+#app .hk-tip,#app .hk-error-rate{padding:13px;border-radius:12px;background:var(--tint);color:#195947;font-size:14px;margin-bottom:10px}
+#app .hk-total{display:flex;gap:12px;justify-content:space-between}
+#app .hk-total>div+div{text-align:right}
+#app .hk-total b{display:block;font-size:25px}
+#app .hk-bar{width:100%;height:14px;display:flex;overflow:hidden;border-radius:10px}
+#app .hk-breakdown{display:flex;font-size:12px;gap:8px;justify-content:space-between}
+#app .hk-breakdown span{flex:1}
+#app .hk-breakdown b{display:block;font-size:15px}
+#app .hk-leg-list>strong{display:block;padding:12px;background:#f2f6f6;border-radius:12px;font-size:15px}
+#app .hk-leg{display:grid;grid-template-columns:44px 40px 1fr;gap:9px;font-size:14px;padding:15px 0;overflow-wrap:anywhere}
+#app .hk-leg+.hk-leg{border-top:1px solid var(--line)}
+#app .hk-leg time{font-weight:750;padding-top:7px}
+#app .hk-leg .hk-mode{width:38px;height:38px;border-radius:11px}
+#app .hk-leg>div>span{font-size:13px;color:var(--ink);font-weight:680}
+#app .hk-leg p{white-space:pre-line;margin-top:5px;color:#3d5564}
+#app .hk-lab{display:grid;grid-template-columns:1.13fr 1fr;gap:30px}
+#app .hk-lab>div{display:flex;flex-direction:column;gap:11px;min-width:0}
+#app .hk-real{border-left:1px solid var(--line);padding-left:26px}
+#app .hk-sample{display:flex;align-items:center;gap:12px;padding:9px 11px;background:#f6f8fa;border-radius:12px}
+#app .hk-sample.now{outline:2px solid #187769}
+#app .hk-sample>div:first-of-type{flex:1;min-width:0}
+#app .hk-sample span{font-size:13px;display:block;font-weight:680;overflow-wrap:anywhere}
+#app .hk-sample i{height:8px;display:block;border-radius:5px;margin:5px 0}
+#app .hk-sample small{font-size:12px;color:#425564;display:block}
+#app .hk-sample>div:last-child{text-align:right;color:var(--a)}
+#app .hk-averages{display:flex;background:#e8f4ec;border-radius:12px;text-align:center;padding:12px;gap:9px;color:#175443;font-size:13px}
+#app .hk-averages>div{flex:1}
+#app .hk-averages b{display:block;font-size:16px}
+#app .hk-log{max-height:240px;overflow:auto}
+#app .hk-log>div{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);font-size:14px}
+#app .hk-log>div>span:nth-child(2){flex:1}
+#app .hk-log .hk-mode{width:34px;height:34px}
+#app #hk-error{color:#a9391f;font-size:13px}
+#app .hk-real #hk-error:empty{display:none}
+@media(hover:hover){
+ #app .hk-pin:hover,#app .hk-option .btn:hover,#app .hk-option-row:not(.is-active):hover,#app .hk .hk-ball:not(.active):hover{background:#f0f7f5}
+ #app .btn.hk-line:hover,#app .hk .hk-go:hover{box-shadow:none;transform:none}
+}
+@media(max-width:1100px){
+ #app .hk-side{padding:12px}
+ #app .hk-key{top:auto;bottom:97px;right:auto;left:14px}
+ #app .hk-pins{max-width:318px}
+ #app .hk-prompt{max-width:318px}
+}
+@media(max-width:940px) and (min-width:801px){
+ #app .hk-work{grid-template-columns:minmax(0,1fr) 346px}
+ #app .hk-en .hk-timing .btn{font-size:13px}
+ #app .hk-side{padding-inline:10px}
+ #app .hk-key{padding:7px 8px}
+ #app .hk-prompt{font-size:11px;top:132px}
+ #app .hk-pins,#app .hk-prompt{left:12px;max-width:min(285px,calc(100% - 86px))}
+ #app .hk-pins{top:10px}
+ #app .hk-buttons{top:10px;right:10px}
+ #app .hk-sort .btn{font-size:13px}
+}
+@media(max-width:800px){
+ #app .hk-work{height:auto;display:flex;flex-direction:column}
+ #app .hk-top{padding:5px 12px;gap:6px}
+ #app .hk .seg .btn{padding:8px 15px}
+ #app .hk-pins{position:relative;top:auto;left:auto;max-width:none;width:100%;box-shadow:none;border-radius:0;border-bottom:1px solid var(--edge);padding:4px 9px}
+ #app .hk-pins>div{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+ #app .hk-pins>div:before,#app .hk-pins>div:after{display:none}
+ #app .btn.hk-pin{gap:7px;padding-inline:7px}
+ #app .btn.hk-pin b{font-size:15px}
+ #app .btn.hk-swap{position:absolute;left:calc(50% - 21px);top:8px;width:42px;border:0;background:#f1f6f6;border-radius:12px}
+ #app .hk-swap svg{transform:rotate(90deg)}
+ #app .hk-surface{height:clamp(310px,44dvh,510px);flex:none}
+ #app .hk-racing .hk-surface{min-height:360px}
+ #app .hk-prompt{max-width:none;width:100%;position:relative;left:auto;top:auto;box-shadow:none;border-radius:0;padding:6px 12px;border-bottom:1px solid var(--edge);background:#f4f8f6}
+ #app .hk-side{overflow:visible;box-shadow:none;border-left:0;padding:9px 15px 15px}
+ #app .hk-cards{flex:none;overflow:visible;min-height:0}
+ #app .hk-lesson{order:-1;background:#f5faf7;padding:5px 10px;border:1px solid #dfebe6;border-radius:10px;margin:10px 0 0}
+ #app .hk-lesson p{max-width:none}
+ #app .hk-timing{order:-3;margin-bottom:7px}
+ #app .hk-sort{order:-2}
+ #app .hk-meta{padding-top:12px}
+ #app .hk-buttons{gap:5px;top:9px;right:9px}
+ #app .hk-buttons .btn{width:44px;height:44px}
+ #app .hk-runbar,#app .hk-pop,#app .hk-pickbar,#app .hk-replay{bottom:23px}
+ #app .hk-key{bottom:auto;top:10px;left:10px}
+ #app .hk-large .hk-surface{height:auto;flex:1}
+ #app .hk-stage.racing .hk-buttons>div,#app .hk-stage.racing .hk-buttons .btn[data-a=hk-layers]{display:none}
+ #app .hk-lab{grid-template-columns:1fr;gap:24px}
+ #app .hk-real{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}
+}
+@media(max-width:570px){
+ #app .hk-top{padding:4px 7px;gap:4px}
+ #app .hk .seg{gap:0;flex:1}
+ #app .hk .seg .btn{font-size:13px;min-width:30px;min-height:42px;padding:7px 6px;white-space:nowrap}
+ #app .hk-extras{gap:1px}
+ #app .hk-extras .btn{padding:0;min-width:40px}
+ #app .hk-extras span,#app .hk-pin svg{display:none}
+ #app .hk-pins{padding:4px}
+ #app .hk-pins>div{gap:39px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app .btn.hk-pin b{font-size:14px}
+ #app .btn.hk-pin i{width:24px;height:24px;font-size:13px}
+ #app .btn.hk-pin{padding:5px;gap:6px}
+ #app .hk-prompt{font-size:11.5px}
+ #app .hk-side{padding-inline:10px}
+ #app .hk-lesson p{font-size:12px}
+ #app .hk-sort .btn{font-size:13px;gap:5px}
+ #app .hk-timing{gap:2px;margin-bottom:6px}
+ #app .hk-timing .btn{font-size:13px;gap:4px}
+ #app .hk-timing .btn[data-a=hk-shift]{width:43px}
+ #app .hk-runbar .btn,#app .hk-pickbar .btn{font-size:14px;padding:8px 13px}
+ #app .hk-choice .hk-row .btn{font-size:13px}
+ #app .hk-runner{display:flex;flex-direction:column;align-items:center;gap:3px}
+ #app .hk-runner b{font-size:11px;height:19px;width:19px}
+ #app .hk-replay{padding:3px 8px 7px}
+ #app .hk-runners{gap:3px}
+ #app .hk-replay .btn{min-width:38px}
+ #app .hk-replay .btn span{display:none}
+ #app .hk-stage.racing .hk-surface{height:max(389px,52dvh)}
+ #app .hk-dispatch{padding-inline:7px}
+ #app .hk-settings label,#app .hk-lab label{font-size:13px}
+ #app .hk-forecast .hk-averages{padding:10px 6px}
+ #app .hk-pop{max-width:calc(100% - 20px);width:310px}
+ #app .hk-option span{font-size:14px}
+ #app .hk-settings label select{font-size:15px}
+ #app .hk-depart,#app .hk-two{gap:6px}
+ #app .hk-en .hk-lesson .btn{padding-inline:9px}
+}
+@media(max-width:390px){
+ #app .hk .seg .btn{padding:6px 4px;font-size:12px}
+ #app .hk-en .seg .btn{font-size:11.5px}
+ #app .hk-en .hk-extras .btn{min-width:34px}
+ #app .hk-sort .btn{font-size:12px;gap:4px}
+ #app .hk-timing .btn[data-a=hk-time] svg,#app .hk-lesson .btn svg{display:none}
+ #app .hk .btn.hk-line{padding-left:8px;gap:8px}
+ #app .hk-figures b{font-size:19px}
+ #app .hk-route-name b{font-size:14px}
+ #app .hk-pickbar{font-size:13px}
+ #app .hk-pickbar b{padding:4px 6px}
+ #app .hk-pickbar .btn{padding:6px 8px}
+ #app .hk-leg{grid-template-columns:38px 32px 1fr;gap:8px;font-size:13px}
+ #app .hk-leg .hk-mode{width:32px;height:32px}
+ #app .hk-quick .btn{flex:1 1 26%}
+ #app .hk-sample{gap:6px;font-size:14px;padding:8px}
+ #app .hk-game .hk-two{grid-template-columns:1fr 1fr}
+}
+@media(max-width:360px){
+ #app .hk-en .seg .btn{font-size:11px}
+ #app .hk-en .hk-extras .btn:first-child{display:none}
+ #app .hk .hk-sort .btn svg{display:none}
+ #app .hk-timing .btn[data-a=hk-settings] svg{width:16px}
+ #app .hk-timing .btn[data-a=hk-shift]{width:39px;min-width:39px}
+ #app .hk-pins .btn.hk-pin{gap:4px}
+ #app .hk-lesson .btn{padding:6px}
+ #app .hk-runbar .btn{font-size:13px;padding-inline:10px}
+ #app .hk-prompt{font-size:11px;padding:6px}
+}
+@media(prefers-reduced-motion:reduce){#app .hk *{transition:none!important;animation:none!important}}
+#app .hk-extras .btn[data-a=hk-new]{padding:7px 15px;border-radius:10px}
+@media(max-width:570px){
+ #app .hk-top{gap:4px}
+ #app .hk .seg .btn{padding-inline:4px}
+ #app .hk-extras .btn,#app .hk-extras .btn[data-a=hk-new]{min-width:40px;padding:6px 3px}
+ #app .hk-extras .btn[data-a=hk-new]{display:flex}
+}
+@media(max-width:410px){
+ #app .hk-top{flex-wrap:wrap;gap:5px;padding:5px 7px}
+ #app .hk-extras .btn[data-a=hk-data]{display:none}
+ #app .hk-attribution{z-index:0}
+}
+@media(max-width:350px){
+ #app .hk-en .seg .btn{font-size:11px;padding:7px 3px}
+ #app .hk-en .hk-extras .btn{min-width:32px}
+}
+@media(max-width:760px){
+ #app .hk-extras .btn span{display:none}
+ #app .hk-extras .btn{min-width:42px}
+ #app .hk-extras .btn[data-a=hk-new]{padding-inline:10px;min-width:42px}
+}
+@media(max-width:570px){
+ #app .hk-extras .btn,#app .hk-extras .btn[data-a=hk-new]{min-width:40px;padding-inline:6px}
+ #app .hk-en .hk-extras .btn:first-child{display:flex}
+ #app .hk-stage.racing .hk-key{display:none}
+}
+@media(max-width:360px){
+ #app .hk-en .hk-extras .btn,#app .hk-en .hk-extras .btn[data-a=hk-new]{min-width:33px;padding-inline:3px}
+ #app .hk .seg{min-width:0}
+}
+@media(max-width:980px){
+ #app .hk-en .hk-sort .btn svg{display:none}
+ #app .hk-en .btn.hk-pin b{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ #app .hk-en .hk-route-name b{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+}
+#app .hk-bell{border:1px solid var(--line);border-radius:13px}
+#app .hk-bell summary{padding:11px 13px;min-height:44px;font-weight:700;color:#145e52;font-size:14px}
+#app .hk-bell .hk-two{padding:0 11px;grid-template-columns:1fr 1fr}
+#app .hk-bell-text{font-size:14px;font-weight:570;line-height:1.55;padding:10px 13px}
+#app .hk-bell input[type=time]{min-width:0;appearance:none}
+#app .hk-suggestions{display:grid;gap:8px}
+#app .hk-suggestions .btn{white-space:normal;text-align:left;line-height:1.5}
+#app .hk-notice{font-size:13px;color:#78501d;background:#fff6d9;margin:0 0 8px;padding:8px 11px;border-radius:11px;line-height:1.55}
+
+/* The bell and the route comparison use the same three departure times.
+   Keep the observation form separate from those temporary filters. */
+#app .hk-lesson{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#app .hk-lesson p{max-width:none;font-size:14px}
+#app .hk-lesson>div{display:flex;gap:7px;align-items:stretch}
+#app .hk-lesson .btn{flex:1;padding:7px 5px;font-size:14px}
+#app .hk-lesson .btn[data-a=hk-school]{flex:.82}
+#app .hk-lesson .btn[data-a=hk-school] svg{display:block}
+#app .hk .seg .btn,#app .hk-chosen .btn{min-height:44px}
+#app .hk-route-name small,#app .hk-meta,#app .hk-help,#app .hk-label,#app .hk-lab small,#app .hk-log small,#app .hk-notice,#app .hk-filter .btn,#app .hk-quick .btn,#app .hk-option small,#app .hk-examples small,#app .hk-notes small,#app .hk-detail small,#app .hk-leg>div>span,#app .hk-sort .btn{font-size:14px}
+#app .hk-leg{grid-template-columns:46px 38px minmax(0,1fr);font-size:14px;gap:8px}
+#app .hk-leg time{white-space:normal;overflow-wrap:normal}
+#app .hk-breakdown{font-size:14px;gap:10px;flex-wrap:wrap}
+#app .hk-breakdown span{flex:1 0 85px}
+#app .hk-leg-list>strong{overflow-wrap:anywhere}
+#app .hk-lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr;gap:16px 24px;grid-template-areas:"setup setup" "samples bell" "samples actual";font-variant-numeric:tabular-nums}
+#app .hk-lab .hk-study-head{grid-area:setup;flex-direction:row;align-items:center;justify-content:space-between;gap:8px 20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+#app .hk-study-head small{display:block;font-weight:500;color:var(--muted);letter-spacing:0}
+#app .hk-lab .hk-study-head label{display:flex;align-items:center;gap:10px}
+#app .hk-study-head label span{flex:none}
+#app .hk-lab label,#app .hk-settings label{font-size:14px}
+#app .hk-lab label select{display:block;width:100%;font-size:16px;font-weight:540}
+#app .hk-lab .hk-forecast{grid-area:samples;gap:14px}
+#app .hk-samples{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#app .hk-sample span,#app .hk-averages{font-size:14px}
+#app .hk-sample.now{background:#f3fbf8}
+#app .hk-lab .hk-real{grid-area:actual;border-left:none;border-top:1px solid var(--line);padding:14px 0 0;gap:8px}
+#app .hk-lab .hk-bell{grid-area:bell;border:1px solid #b9dace;background:#f5faf8;min-width:0}
+#app .hk-bell summary{font-size:16px;padding:12px 14px}
+#app .hk-bell .hk-two{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 14px;align-items:end}
+#app .hk-bell select{margin-top:6px}
+#app .hk-bell input[type=time]{padding:8px 6px;min-height:46px}
+#app .hk-bell input[aria-invalid=true]{border-color:#a33c28}
+#app .hk-bell .hk-cash{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:10px 14px 0}
+#app .hk-bell .hk-cash input{margin:0;width:calc(50% - 5px)}
+#app .hk-bell-text{padding:12px 14px 14px;overflow-wrap:anywhere;font-size:14px}
+#app .hk-bell-text .hk-target{font-weight:620;color:#165b4d}
+#app .hk-bell-text .hk-target strong{font-size:18px}
+#app .hk-bell-text .hk-help{margin:1px 0 6px;color:#4d6570}
+#app .hk-result{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding:9px 5px;color:#495f6c}
+#app .hk-result>b{flex:none;font-size:15px}
+#app .hk-result span{display:block;font-weight:500}
+#app .hk-result.chosen{color:#095445;background:#dff1e9;border-radius:7px;border-color:transparent;font-weight:720}
+#app .hk-verdict{color:#134d43;margin:6px 0;font-weight:710;font-size:16px}
+#app .hk-bell .btn[data-a=hk-use]{width:100%;background:#fff;border:1px solid #83b6a9;margin-top:4px}
+#app .hk-lab #hk-error{font-size:14px}
+@media(max-width:800px){
+ #app .hk-lab{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:16px;grid-template-areas:"setup" "bell" "samples" "actual"}
+ #app .hk-lab .hk-study-head{flex-wrap:wrap;border-bottom:none;padding-bottom:0}
+ #app .hk-lab .hk-study-head label{flex:1 0 min(100%,360px)}
+ #app .hk-lesson{padding:9px 10px}
+}
+@media(max-width:570px){
+ #app .hk-bell .hk-two{padding:0 10px;gap:8px}
+ #app .hk-bell .hk-cash{margin-inline:10px}
+ #app .hk-bell summary,#app .hk-bell-text{padding:10px}
+ #app .hk-leg{grid-template-columns:43px 32px minmax(0,1fr);gap:7px}
+ #app .hk-leg .hk-mode{width:32px;height:32px}
+ #app .hk-breakdown span{flex-basis:42%}
+ #app .hk-lab .hk-study-head label{flex-direction:column;align-items:stretch;gap:4px}
+ #app .hk-lab .hk-study-head label span{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ #app .hk-game .hk-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app .hk-lesson .btn{gap:5px}
+}
+@media(max-width:365px){
+ #app .hk-lesson .btn[data-a=hk-school] svg{display:none}
+ #app .hk-lesson .btn{font-size:14px}
+ #app .hk-lab label select{padding-left:7px}
+ #app .hk-bell input[type=time]{font-size:15px;padding-inline:2px}
+ #app .hk-sort .btn{white-space:normal}
+}
+#app .hk-prompt,#app .btn.hk-pin small,#app .hk-key,#app .hk-chosen,#app .hk-chosen .btn,#app .hk-timing .btn,#app .hk-figures b small,#app .hk-feedback,#app #hk-result-label,#app .hk-option em{font-size:14px}
+#app .hk-prompt{top:calc(var(--pin-bottom,143px) + 10px)}
+#app .hk-route-name b{white-space:normal;overflow-wrap:anywhere;display:block}
+#app .hk-en .hk-route-name b{display:block;font-size:14px;overflow:visible}
+#app .hk-lesson>div .btn,#app .hk-chosen .btn{font-size:14px}
+@media(min-width:801px) and (max-width:940px){
+ #app .hk-prompt{top:calc(var(--pin-bottom,134px) + 10px)}
+}
+@media(max-width:800px){
+ #app .hk-prompt{top:auto}
+ #app .btn.hk-pin b,#app .hk-en .btn.hk-pin b{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:14px}
+ #app .btn.hk-swap{top:50%;transform:translateY(-50%)}
+ #app .hk-pins>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:410px){
+ #app .hk-timing .btn[data-a=hk-time] svg{display:none}
+ #app .hk-timing .btn[data-a=hk-settings]{padding-inline:1px}
+}
+
+#app .hk-invalid{color:#9f3c1e}
+#app .btn.hk-pin b,#app .hk-en .btn.hk-pin b{text-wrap:balance;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#app .hk .btn.hk-pin.b b{font-size:15px}
+#app .hk .hk-prompt span{text-wrap:pretty}
+@media(max-width:800px){
+ #app .btn.hk-pin b,#app .hk-en .btn.hk-pin b,#app .hk .btn.hk-pin.b b{font-size:14px;-webkit-line-clamp:3}
+ #app .hk-lab .hk-study-head label select{min-width:0;flex:1 1 auto}
+}
+/* Direct-service search and controlled waiting-time comparison */
+#app .hk-wait-try{background:#f1f8f6;border:1px solid #cce2da;padding:15px 14px;border-radius:16px;display:grid;gap:10px}
+#app .hk-wait-try>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-variant-numeric:tabular-nums}
+#app .hk-wait-try>div>div{padding:4px 2px;display:grid;gap:5px;align-content:space-between;text-align:center}
+#app .hk-wait-try>div>div+div{border-left:1px solid #bbd4cc}
+#app .hk-wait-try>div b{font-size:clamp(16px,4.8vw,22px);color:#085747}
+#app .hk-wait-try>div>div:last-child b{color:#954717}
+#app .hk-wait-try small{font-size:14px;line-height:1.45;margin:0;overflow-wrap:anywhere}
+#app .hk-meta:has(.btn){padding-block:6px;flex-wrap:wrap}
+#app .hk-meta .btn{padding:6px 11px;gap:6px;font-size:14px;min-height:44px}
+#app .hk-extra-now{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#app .hk-extra-now .btn{flex:none}
+#app .hk-extra-list{display:grid;gap:8px;padding:4px;max-height:clamp(180px,47dvh,520px)}
+#app .hk-extra-list .btn{width:100%;font-size:16px;padding:13px 10px;height:auto;white-space:normal;justify-content:space-between;text-align:left;gap:10px}
+#app .hk-extra-list .btn>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+#app .hk-extra-list .btn>span:nth-child(2){flex:none;text-align:right;font-variant-numeric:tabular-nums}
+#app .hk-extra-list small,#app #hk-extra-count{display:block;font-size:14px;margin-top:5px;font-weight:500;color:#415c6d;line-height:1.42}
+#app .hk .hk-option-row{grid-template-columns:minmax(0,1fr) 44px}
+#app .hk .hk-go{min-width:44px}

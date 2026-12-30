@@ -1,24 +1,23 @@
 {
   "slug": "yard-shadows",
   "name": {
-    "zh-HK": "操場哪裏有遮蔭？",
-    "en": "Schoolyard Shadows"
+    "zh-HK": "香港交通沙盤",
+    "en": "Hong Kong in Motion"
   },
   "tagline": {
-    "zh-HK": "只有兩座篷，怎樣讓更多同學在兩次小息都有遮蔭？",
-    "en": "Can two canopies shelter more pupils at both recesses?"
+    "zh-HK": "由你選起點和學校。最快到校的路線，也是最便宜的嗎？",
+    "en": "Pick a start and a school. Is the fastest route also the cheapest?"
   },
   "description": {
-    "zh-HK": "在校舍模型移動遮陽篷，逐日檢查冬夏兩次小息的日影。比較分區結果，選出最適合這個操場的配置。",
-    "en": "Move two canopies. Compare shade by recess, season and zone, then defend a layout for the schoolyard."
+    "zh-HK": "在香港地圖上選兩點，猜哪一條路線先到。比較步程、候車、車費和隧道費，改變出發時間，再用實測驗證。",
+    "en": "Pick two points in Hong Kong. Compare walks, waits, fares and tolls. Change your departure and check the estimates against your own observations."
   },
   "audiences": [
     "teacher",
     "student"
   ],
   "subjects": [
-    "stem",
-    "cross"
+    "maths"
   ],
   "levels": [
     "primary",
@@ -30,6 +29,10 @@
   "author": "DD365",
   "screenshots": [
     "https://raw.githubusercontent.com/evoke-AI-lab/365-app-010-yard-shadows/main/catalogue/preview.webp"
+  ],
+  "languages": [
+    "zh",
+    "en"
   ],
   "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-010-yard-shadows/main/catalogue/icon.png"
 }
