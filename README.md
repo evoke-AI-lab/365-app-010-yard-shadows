@@ -210,3 +210,9 @@ Check `pnpm test`, `pnpm build` and `PORTAL_URL=https://example.invalid pnpm bui
 入口沿用 `/yard-shadows`。作品檔及課堂回應沿用 `city-race` 識別碼，試玩版的作品可以繼續使用。
 
 The registered route stays at `/yard-shadows`. Projects and classroom responses keep the `city-race` identifier from the preview.
+
+## 保留作品 · Keep work
+
+在「檔案」可選擇保留作品，預設關閉。保留路線、沙盤設定和比較記錄。只選公共地點，避免記錄住址。裝置副本只適用於同一瀏覽器。若管理員已為本程式開啟 365 帳戶儲存，使用者可另行確認保留帳戶副本，供同一帳戶跨裝置取回。請勿輸入私人資料。在共用電腦只用作品檔，並保留最新的下載檔案作備份。刪除副本後，已開啟的作品仍在本頁。
+
+In Files, keeping work is off by default. Keeps routes, map settings and comparisons. Use public landmarks and avoid home addresses. A device copy stays in this browser. Where a portal administrator has enabled storage for this app, the user can confirm an account copy for use on another device. Use project files on shared computers. Keep personal details out of the work and download a backup. Removing a copy leaves the current page open.

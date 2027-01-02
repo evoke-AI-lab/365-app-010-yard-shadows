@@ -34,5 +34,43 @@
     "zh",
     "en"
   ],
-  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-010-yard-shadows/main/catalogue/icon.png"
+  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-010-yard-shadows/main/catalogue/icon.png",
+  "guide": {
+    "search": {
+      "zh-HK": [
+        "香港交通",
+        "路線規劃",
+        "通勤",
+        "車費",
+        "候車時間",
+        "估算",
+        "公共交通"
+      ],
+      "en": [
+        "Hong Kong transport",
+        "journey planning",
+        "commute",
+        "fares",
+        "waiting time",
+        "estimation",
+        "public transport"
+      ]
+    },
+    "classroom": {
+      "zh-HK": "選兩個公共地點作起點和終點。請學生先猜哪條路線最快、哪條最便宜，然後把步行、等候、乘車時間和費用逐項記下。\n\n保持地點不變，改動一次出發時間。請各組為趕時間和希望節省車費的乘客各選一條路線，指出哪一項假設最影響選擇。",
+      "en": "Use two public landmarks. Predict the fastest and cheapest journeys, then record walking, waiting, travel time and cost separately.\n\nChange only the departure time. Recommend a route for someone in a hurry and another for a passenger on a budget. Identify the assumption that mattered most."
+    },
+    "faq": [
+      {
+        "question": {
+          "zh-HK": "估算與親身觀察不同，應怎樣處理？",
+          "en": "What if the estimate differs from a real journey?"
+        },
+        "answer": {
+          "zh-HK": "選一段熟悉的公共路線，比較候車或步行時間。只調整一項假設，再看看路線排名有沒有改變。練習時毋須輸入住宅地址。",
+          "en": "Compare one observed wait or walk on a familiar public route. Adjust one assumption and see whether the ranking changes. Use public landmarks so home addresses stay private."
+        }
+      }
+    ]
+  }
 }
